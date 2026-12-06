@@ -635,6 +635,7 @@
     <string name="connect_gave_up">%1$d प्रयासों के बाद भी कनेक्ट नहीं हो सका। फिर से कोशिश करने के लिए Connect पर टैप करें।</string>
     <string name="connect_held_by_other">कोई दूसरा डिवाइस या ऐप इयरबड्स का उपयोग कर रहा है। वहाँ उन्हें डिस्कनेक्ट करें या वह ऐप बंद करें, फिर Connect पर टैप करें।</string>
     <string name="tray_open">QuickBuds खोलें</string>
+    <string name="tray_quick">त्वरित पहुँच</string>
     <string name="tray_quit">बाहर निकलें</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">ब्राइट</string>
@@ -896,4 +897,14 @@
     <string name="lowbat_reset">डिफ़ॉल्ट टोन उपयोग करें</string>
     <string name="lowbat_msg_buds">ईयरबड्स की बैटरी कम: %1$d %%</string>
     <string name="fall_msg">एक ईयरबड गिर गया हो सकता है। अभी अपने ईयरबड जाँचें।</string>
+    <string name="settings_privacy_sub">ऑनलाइन सुविधाएँ और इंस्टॉल आईडी</string>
+    <string name="privacy_disable_all">सभी ऑनलाइन सुविधाएँ बंद करें</string>
+    <string name="privacy_disable_all_sub">इंस्टॉल गिनती, अपडेट जाँच और बीटा</string>
+    <string name="privacy_all_disabled">ऑनलाइन सुविधाएँ बंद की गईं</string>
+    <string name="settings_anc_connect_title">कनेक्ट होने पर मोड</string>
+    <string name="settings_anc_connect_sub">ईयरबड्स कनेक्ट होने पर नॉइज़ मोड लागू करें</string>
+    <string name="anc_connect_keep">ईयरबड्स का मोड बनाए रखें</string>
+    <string name="anc_connect_last">पिछला मोड बहाल करें</string>
+    <string name="settings_connect_popup_title">कनेक्शन पॉप-अप</string>
+    <string name="settings_connect_popup_sub">कनेक्ट होने पर बैटरी कार्ड दिखाएँ</string>
 </resources>

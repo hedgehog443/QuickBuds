@@ -740,6 +740,7 @@
     <string name="connect_gave_up">Could not connect after %1$d tries. Tap Connect to try again.</string>
     <string name="connect_held_by_other">Another device or app holds the earbuds. Disconnect them there or close that app, then tap Connect.</string>
     <string name="tray_open">Open QuickBuds</string>
+    <string name="tray_quick">Quick access</string>
     <string name="tray_quit">Quit</string>
     <string name="support_kofi_title">Enjoying QuickBuds?</string>
     <string name="support_kofi_body">QuickBuds is free and made by one person. If it helps you, a small tip on Ko-fi keeps it going.</string>
@@ -992,4 +993,14 @@
     <string name="lowbat_reset">Use default tone</string>
     <string name="lowbat_msg_buds">Earbuds battery low: %1$d %%</string>
     <string name="fall_msg">An earbud may have fallen out. Check your earbuds now.</string>
+    <string name="settings_privacy_sub">Online features and install ID</string>
+    <string name="privacy_disable_all">Turn off all online features</string>
+    <string name="privacy_disable_all_sub">Install count, update checks, and betas</string>
+    <string name="privacy_all_disabled">Online features turned off</string>
+    <string name="settings_anc_connect_title">Mode on connect</string>
+    <string name="settings_anc_connect_sub">Apply a noise mode when buds connect</string>
+    <string name="anc_connect_keep">Keep earbuds\' mode</string>
+    <string name="anc_connect_last">Restore last mode</string>
+    <string name="settings_connect_popup_title">Connection popup</string>
+    <string name="settings_connect_popup_sub">Show battery card on connect</string>
 </resources>

@@ -635,6 +635,7 @@
     <string name="connect_gave_up">เชื่อมต่อไม่ได้หลังลอง %1$d ครั้ง แตะ เชื่อมต่อ เพื่อลองอีกครั้ง</string>
     <string name="connect_held_by_other">อุปกรณ์หรือแอปอื่นกำลังใช้หูฟังอยู่ ตัดการเชื่อมต่อที่นั่นหรือปิดแอปนั้น แล้วแตะ เชื่อมต่อ</string>
     <string name="tray_open">เปิด QuickBuds</string>
+    <string name="tray_quick">เข้าถึงด่วน</string>
     <string name="tray_quit">ออก</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">สดใส</string>
@@ -896,4 +897,14 @@
     <string name="lowbat_reset">ใช้เสียงเริ่มต้น</string>
     <string name="lowbat_msg_buds">แบตเตอรี่หูฟังต่ำ: %1$d %%</string>
     <string name="fall_msg">หูฟังข้างหนึ่งอาจหลุดตก ตรวจสอบหูฟังของคุณตอนนี้</string>
+    <string name="settings_privacy_sub">ฟีเจอร์ออนไลน์และรหัสติดตั้ง</string>
+    <string name="privacy_disable_all">ปิดฟีเจอร์ออนไลน์ทั้งหมด</string>
+    <string name="privacy_disable_all_sub">นับการติดตั้ง ตรวจหาอัปเดต และเบต้า</string>
+    <string name="privacy_all_disabled">ปิดฟีเจอร์ออนไลน์แล้ว</string>
+    <string name="settings_anc_connect_title">โหมดเมื่อเชื่อมต่อ</string>
+    <string name="settings_anc_connect_sub">ใช้โหมดเสียงรบกวนเมื่อหูฟังเชื่อมต่อ</string>
+    <string name="anc_connect_keep">คงโหมดของหูฟังไว้</string>
+    <string name="anc_connect_last">คืนค่าโหมดล่าสุด</string>
+    <string name="settings_connect_popup_title">ป๊อปอัปการเชื่อมต่อ</string>
+    <string name="settings_connect_popup_sub">แสดงการ์ดแบตเตอรี่เมื่อเชื่อมต่อ</string>
 </resources>

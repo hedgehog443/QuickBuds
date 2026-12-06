@@ -633,6 +633,7 @@
     <string name="connect_gave_up">%1$d বার চেষ্টার পরও সংযোগ হয়নি। আবার চেষ্টা করতে Connect ট্যাপ করুন।</string>
     <string name="connect_held_by_other">অন্য একটি ডিভাইস বা অ্যাপ ইয়ারবাড ব্যবহার করছে। সেখানে সংযোগ বিচ্ছিন্ন করুন বা সেই অ্যাপ বন্ধ করুন, তারপর Connect ট্যাপ করুন।</string>
     <string name="tray_open">QuickBuds খুলুন</string>
+    <string name="tray_quick">দ্রুত অ্যাক্সেস</string>
     <string name="tray_quit">প্রস্থান</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">উজ্জ্বল</string>
@@ -894,4 +895,14 @@
     <string name="lowbat_reset">ডিফল্ট টোন ব্যবহার করুন</string>
     <string name="lowbat_msg_buds">ইয়ারবাডের ব্যাটারি কম: %1$d %%</string>
     <string name="fall_msg">একটি ইয়ারবাড পড়ে গিয়ে থাকতে পারে। এখনই আপনার ইয়ারবাডগুলো দেখুন।</string>
+    <string name="settings_privacy_sub">অনলাইন ফিচার এবং ইনস্টল আইডি</string>
+    <string name="privacy_disable_all">সব অনলাইন ফিচার বন্ধ করুন</string>
+    <string name="privacy_disable_all_sub">ইনস্টল গণনা, আপডেট পরীক্ষা এবং বেটা</string>
+    <string name="privacy_all_disabled">অনলাইন ফিচার বন্ধ করা হয়েছে</string>
+    <string name="settings_anc_connect_title">সংযুক্ত হলে মোড</string>
+    <string name="settings_anc_connect_sub">ইয়ারবাড সংযুক্ত হলে নয়েজ মোড প্রয়োগ করুন</string>
+    <string name="anc_connect_keep">ইয়ারবাডের মোড রাখুন</string>
+    <string name="anc_connect_last">শেষ মোড ফিরিয়ে আনুন</string>
+    <string name="settings_connect_popup_title">সংযোগ পপ-আপ</string>
+    <string name="settings_connect_popup_sub">সংযুক্ত হলে ব্যাটারি কার্ড দেখান</string>
 </resources>
