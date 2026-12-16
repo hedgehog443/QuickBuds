@@ -2,7 +2,6 @@
 //! either decoder produces), `Caps`, `AncModes`, equalizer and hearing helpers, and the packet log's text.
 //! No decoding of typed messages here: that is `protocol.rs` (legacy) and `buds_core` (new). The packet bytes are built here.
 // The ids stay listed in full, used or not.
-#![allow(dead_code)]
 
 use serde_json::Value;
 
@@ -172,7 +171,7 @@ pub const EVT_SPATIAL_TYPE: u16 = 0x0510;
 pub const CMD_SPATIAL_SOURCE: u16 = 0x041E;
 
 /// Codec picker (`hiRes` models): current codec `0x0114` -> `00 <codec>`, offered `0x0123` ->
-/// `00 <u16 LE mask>`, write `0x041A` ([codec_payload]); the buds restart after a write. `[VENDOR]`
+/// `00 <u16 LE mask>`, write `0x041A` ([crate::cmd::codec]); the buds restart after a write. `[VENDOR]`
 pub const CMD_QUERY_CODEC: u16 = 0x0114;
 
 pub const CMD_QUERY_CODEC_LIST: u16 = 0x0123;
@@ -188,20 +187,6 @@ pub fn codecs_of(mask: u16) -> Vec<u8> {
 pub fn codec_name(codec: u8) -> String {
     ["SBC", "AAC", "LDAC", "aptX", "aptX HD", "aptX Adaptive", "LHDC", "LHDC"].get(codec as usize - 1)
         .map_or(format!("#{codec}"), |n| n.to_string())
-}
-
-/// The high-quality codecs of `models.json`, best first, with the names the UI shows
-/// (`ModelCatalog.HIRES_CODECS`).
-pub const HIRES_NAMES: [(&str, &str); 6] = [
-    ("lhdc5", "LHDC 5.0"), ("lhdc", "LHDC"), ("ldac", "LDAC"),
-    ("aptx-adaptive", "aptX Adaptive"), ("aptx-hd", "aptX HD"), ("aptx", "aptX"),
-];
-
-/// The model's own best high-quality codec (`ModelCatalog.bestHiResCodec`). None when the model has no
-/// `codecs` key or lists none of them.
-pub fn best_hires_codec(model: Option<&Value>) -> Option<&'static str> {
-    let tokens = model?.get("codecs")?.as_array()?;
-    HIRES_NAMES.iter().find(|(token, _)| tokens.iter().any(|v| v.as_str() == Some(token))).map(|(_, name)| *name)
 }
 
 /// `0x010D`: count, then the feature ids ([`crate::row_rules::ask_ids`], the phone's `RowRules.askQuery`).
@@ -344,6 +329,11 @@ impl AncModes {
     pub fn levels(&self) -> Vec<&'static str> { LEVELS.into_iter().filter(|l| self.supports(l)).collect() }
     /// The level (not Smart) whose SET bit this is.
     pub fn level_for_bit(&self, bit: u8) -> Option<&'static str> { LEVELS[..3].iter().copied().find(|l| self.bit(l) == Some(bit)) }
+
+    /// True when the value reports plain noise cancelling, which names no level.
+    pub fn is_nc(&self, raw: u32) -> bool {
+        raw != 0 && self.report.iter().any(|(b, m)| *b == raw.trailing_zeros() as u8 && m == NC)
+    }
 
     /// The mode a `0x810C` / `0x0204` value reports. A plain "noise cancelling" bit names no level:
     /// `current_level` if these buds have it, else their first.
@@ -705,7 +695,7 @@ pub fn describe(e: &Event) -> String {
         Event::Battery(v) => format!("Battery {}", v.iter().map(|(i, l, c)| format!("{}={l}%{}", side(*i), if *c { "+" } else { "" })).collect::<Vec<_>>().join(" ")),
         // OPPO-PROTOCOL.md section 13: 0 is in the case with the lid closed.
         Event::Wear(v, fallen) => format!("Wear {}{}", v.iter().map(|(i, st)| format!("{}={}", side(*i), match st {
-            3 | 7 => "EAR", 4 => "CASE", 1 | 5 => "OUT", 0 => "CASE (lid closed)", _ => "?" })).collect::<Vec<_>>().join(" "),
+            2 | 3 | 7 => "EAR", 4 => "CASE", 1 | 5 => "OUT", 0 => "CASE (lid closed)", _ => "?" })).collect::<Vec<_>>().join(" "),
             if *fallen { " FALLEN" } else { "" }),
         Event::AncRaw(raw) => format!("ANC mode bit {} (0x{raw:X})", raw.trailing_zeros()),
         Event::SmartLevel(m) => format!("Smart level mask 0x{m:X}"),

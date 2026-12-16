@@ -111,6 +111,7 @@
     <string name="row_sleep_sub">ঘুমিয়ে পড়লে গান থামায়</string>
     <string name="row_lost_title">হারানোর সতর্কতা</string>
     <string name="row_lost_title_experimental">হারানোর সতর্কতা (পরীক্ষামূলক)</string>
+    <string name="experimental_tag">(পরীক্ষামূলক)</string>
     <string name="row_lost_sub">ইয়ারবাড হারিয়ে যেতে পারলে মনে করিয়ে দেয়</string>
     <string name="row_find_phone_title">ফোন খুঁজুন</string>
     <string name="row_find_phone_sub">ইয়ারবাডের জেসচারে এই ফোন বাজে</string>
@@ -300,6 +301,9 @@
     <string name="panel_corner_tr">উপরে ডানে</string>
     <string name="panel_corner_bl">নিচে বাঁয়ে</string>
     <string name="panel_corner_br">নিচে ডানে</string>
+    <string name="qs_card_title">দ্রুত সেটিংসের উপরে দেখান</string>
+    <string name="qs_card_sub">Windows 11: দ্রুত সেটিংস প্যানেলের (Win+A) উপরে একটি QuickBuds কার্ড</string>
+    <string name="qs_anc_level">নয়েজ ক্যান্সেলিং লেভেল</string>
     <string name="settings_behavior">আচরণ</string>
     <string name="settings_notif_widgets">বিজ্ঞপ্তি ও উইজেট</string>
     <string name="settings_help">সাহায্য ও মতামত</string>
@@ -518,7 +522,6 @@
     <string name="problem_failed">মতামত পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="problem_unsupported">QuickBuds শুধু OnePlus, OPPO, realme ও Soundcore ইয়ারবাড সমর্থন করে। তালিকা থেকে আপনার মডেল বেছে নিন।</string>
     <string name="problem_supported_list">সব সমর্থিত ইয়ারবাড দেখুন</string>
-    <string name="problem_log_empty">লগ খালি: আপনার বাড এখনও সংযুক্ত হয়নি। আগে বাড সংযুক্ত করুন, তারপর মতামত পাঠান।</string>
     <string name="problem_capture_hint">কোনো ফিচার কাজ করে না বা নেই? অ্যাপের লগ যথেষ্ট নয়। HeyMelody বা realme Link-এর Bluetooth snoop log ও একটি স্ক্রিন রেকর্ডিং সহ GitHub-এ একটি issue খুলুন।</string>
     <string name="problem_capture_link">কীভাবে snoop log তৈরি করবেন</string>
     <string name="capture_ask_title">এই ফিচার ঠিক করতে সাহায্য করুন</string>
@@ -528,7 +531,7 @@
     <string name="test_sub">প্রতিটি ফিচার চেষ্টা করে ফলাফল পাঠান</string>
     <string name="test_ask_body">এই ইয়ারবাডে QuickBuds এখনও নিশ্চিত নয়। একটি ছোট পরীক্ষা দেখায় কী কাজ করে। পাঠান চাপার আগে কিছুই পাঠানো হয় না।</string>
     <string name="test_ask_later">এখন নয়</string>
-    <string name="test_intro">শুরু করুন ইয়ারবাড আবার সংযুক্ত করে এবং লগ মুছে দেয়। তারপর প্রতিটি ফিচার খুলুন, এখনই চেষ্টা করুন চাপুন, চেষ্টা করুন, ফিরে এসে চিহ্নিত করুন। এই পরীক্ষা শুধু দেখে QuickBuds এখন কী করে। কোনো ফিচার যোগ বা ঠিক করতে HeyMelody বা realme Link-এর Bluetooth snoop log পাঠান।</string>
+    <string name="test_intro">শুরু করুন ইয়ারবাড আবার যুক্ত করে এবং যে ফিচার নিজে পরীক্ষা করতে পারে তা পরীক্ষা করে, তারপর আপনার সেটিংস ফিরিয়ে দেয়। এটি শুধু ইয়ারবাড পরতে বা খুলতে বলে। তারপর যে ফিচার এটি পরীক্ষা করতে পারে না সেগুলো চিহ্নিত করে পাঠান। কোনো ফিচার যোগ বা ঠিক করতে HeyMelody বা realme Link-এর Bluetooth snoop লগ পাঠান।</string>
     <string name="test_start">শুরু করুন</string>
     <string name="test_restart">আবার শুরু করুন</string>
     <string name="test_reconnecting">আবার সংযুক্ত হচ্ছে…</string>
@@ -564,6 +567,22 @@
     <string name="test_not_marked">চিহ্নিত নয়</string>
     <string name="test_broken_hint">কী হয়েছে? এক লাইনই যথেষ্ট।</string>
     <string name="test_mark_all">ফলাফল পাঠাতে প্রতিটি ফিচার চিহ্নিত করুন।</string>
+    <string name="test_auto_section">স্বয়ংক্রিয় পরীক্ষা</string>
+    <string name="test_stop">থামান</string>
+    <string name="test_put_both">দুটি ইয়ারবাডই কানে পরুন।</string>
+    <string name="test_take_one">একটি ইয়ারবাড কান থেকে খুলুন।</string>
+    <string name="test_put_case">একটি ইয়ারবাড কেসে রাখুন।</string>
+    <string name="test_link_lost">সংযোগ বিচ্ছিন্ন হয়েছে। ইয়ারবাড আবার যুক্ত হলে আপনার সেটিংস ফিরে আসবে।</string>
+    <string name="test_restoring">আপনার সেটিংস ফেরানো হচ্ছে…</string>
+    <string name="test_step_of">%1$d/%2$d · %3$s</string>
+    <string name="test_times">এই ধাপ %1$s · মোট %2$s</string>
+    <string name="test_why_refused">ইয়ারবাড এটি প্রত্যাখ্যান করেছে</string>
+    <string name="test_why_wrong">ইয়ারবাড অন্য মান জানিয়েছে</string>
+    <string name="test_why_no_reply">ইয়ারবাড থেকে কোনো উত্তর নেই</string>
+    <string name="test_why_not_restored">বদলেছে, কিন্তু ফেরেনি</string>
+    <string name="test_restore_failed">ফেরানো যায়নি: %1$s</string>
+    <string name="test_restore_none">সব সেটিংস আগের মতো আছে।</string>
+    <string name="test_restored">ফেরানো হয়েছে: %1$s</string>
     <string name="about_privacy_title">গোপনীয়তা</string>
     <string name="about_privacy_body">QuickBuds দিনে একবার তার প্ল্যাটফর্ম, সংস্করণ নম্বর (যেমন \"Android 5.2.1\") এবং একটি এলোমেলো ইনস্টল আইডি পাঠায়, সক্রিয় ব্যবহারকারী গণনার জন্য। আইডিটি কোনো ডিভাইস, অ্যাকাউন্ট বা ঠিকানার সঙ্গে যুক্ত নয়, এবং অ্যাপ ইয়ারবাডের কোনো ডেটা পাঠায় না। রিপোর্টে একই আইডি থাকে এবং আপনি পাঠালে তবেই যায়।</string>
     <string name="about_privacy_reset">ইনস্টল আইডি রিসেট করুন</string>
@@ -633,6 +652,7 @@
     <string name="connect_gave_up">%1$d বার চেষ্টার পরও সংযোগ হয়নি। আবার চেষ্টা করতে Connect ট্যাপ করুন।</string>
     <string name="connect_held_by_other">অন্য একটি ডিভাইস বা অ্যাপ ইয়ারবাড ব্যবহার করছে। সেখানে সংযোগ বিচ্ছিন্ন করুন বা সেই অ্যাপ বন্ধ করুন, তারপর Connect ট্যাপ করুন।</string>
     <string name="tray_open">QuickBuds খুলুন</string>
+    <string name="tray_quick">দ্রুত অ্যাক্সেস</string>
     <string name="tray_quit">প্রস্থান</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">উজ্জ্বল</string>
@@ -894,4 +914,14 @@
     <string name="lowbat_reset">ডিফল্ট টোন ব্যবহার করুন</string>
     <string name="lowbat_msg_buds">ইয়ারবাডের ব্যাটারি কম: %1$d %%</string>
     <string name="fall_msg">একটি ইয়ারবাড পড়ে গিয়ে থাকতে পারে। এখনই আপনার ইয়ারবাডগুলো দেখুন।</string>
+    <string name="settings_privacy_sub">অনলাইন ফিচার এবং ইনস্টল আইডি</string>
+    <string name="privacy_disable_all">সব অনলাইন ফিচার বন্ধ করুন</string>
+    <string name="privacy_disable_all_sub">ইনস্টল গণনা, আপডেট পরীক্ষা এবং বেটা</string>
+    <string name="privacy_all_disabled">অনলাইন ফিচার বন্ধ করা হয়েছে</string>
+    <string name="settings_anc_connect_title">সংযুক্ত হলে মোড</string>
+    <string name="settings_anc_connect_sub">ইয়ারবাড সংযুক্ত হলে নয়েজ মোড প্রয়োগ করুন</string>
+    <string name="anc_connect_keep">ইয়ারবাডের মোড রাখুন</string>
+    <string name="anc_connect_last">শেষ মোড ফিরিয়ে আনুন</string>
+    <string name="settings_connect_popup_title">সংযোগ পপ-আপ</string>
+    <string name="settings_connect_popup_sub">সংযুক্ত হলে ব্যাটারি কার্ড দেখান</string>
 </resources>

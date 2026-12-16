@@ -37,10 +37,6 @@ pub(crate) fn spatial_by_type(s: &Snapshot) -> bool { crate::row_rules::spatial_
 /// (OPPO-PROTOCOL.md section 16).
 pub(crate) fn game_id(s: &Snapshot) -> u8 { buds_core::oppo::driver::game_id(s) }
 
-/// A OnePlus or OPPO model whose bitmap lacks `0xEF03`: the phone makes the 3D effect, and only OPPO and OnePlus
-/// phones can (OPPO-PROTOCOL.md section 18). The `1B` switch then does nothing audible, so the row is hidden.
-pub(crate) fn phone_spatial(s: &Snapshot) -> bool { crate::row_rules::phone_spatial(s.model, s.caps.0.as_deref()) }
-
 /// The model's `spatialModes` has `2`: Off / Fixed / Head tracking instead of a plain switch.
 pub(crate) fn head_tracking(s: &Snapshot) -> bool { crate::row_rules::spatial_head_tracking(s.model) }
 
@@ -84,6 +80,22 @@ pub(crate) fn feature_cmds(s: &Snapshot, id: u8, on: bool) -> Vec<Cmd> {
     }
 }
 
-/// High-quality audio cannot work on this computer: the buds take a codec pick and the audio link plays neither
-/// LHDC (3) nor LDAC (8). Windows plays only SBC or AAC with these buds.
-pub(crate) fn hires_locked(s: &Snapshot) -> bool { codec_picker(s) && s.codec.is_some_and(|c| !matches!(c, 3 | 8)) }
+/// High-quality audio cannot work on this computer: buds that answer the codec list (`0x8123`) refuse `18 01` while
+/// the audio link plays SBC or AAC, not LDAC (3) or LHDC (7, 8) (OPPO-PROTOCOL.md section 18). Windows plays only SBC
+/// or AAC with these buds. Buds with no codec list keep the switch: their `0x8114` can be wrong (report #205).
+pub(crate) fn hires_locked(s: &Snapshot) -> bool { !s.codecs.is_empty() && s.codec.is_some_and(|c| !matches!(c, 3 | 7 | 8)) }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hires_lock_follows_the_codec_list() {
+        // Reports #218, #233, #246, #277: the buds list their codecs and the PC plays AAC.
+        let aac = Snapshot { codecs: vec![2, 3, 7], codec: Some(2), ..Default::default() };
+        assert!(hires_locked(&aac));
+        assert!(!hires_locked(&Snapshot { codec: Some(7), ..aac.clone() }));
+        // No codec list: the current codec is not trusted (report #205).
+        assert!(!hires_locked(&Snapshot { codec: Some(1), ..Default::default() }));
+    }
+}

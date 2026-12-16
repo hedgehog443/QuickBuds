@@ -1,6 +1,5 @@
 //! QuickBuds for the desktop, Tauri UI. The frontend is in `ui/`.
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#![allow(dead_code)]
 
 mod bt;
 mod devlog;
@@ -17,6 +16,7 @@ mod app;
 mod crash;
 mod hearing;
 mod modeltest;
+mod popup;
 mod link;
 mod pages;
 mod report;
@@ -24,15 +24,17 @@ mod support;
 mod update;
 #[cfg(target_os = "linux")]
 mod tray;
+#[cfg(windows)]
+mod qs_card;
 
 pub use buds_core::{cmd, msg, profile, protocol, types, wire};
 
 pub mod icons { include!(concat!(env!("OUT_DIR"), "/icons.rs")); }
 pub mod strings { include!(concat!(env!("OUT_DIR"), "/strings.rs")); }
 
-use tauri::{AppHandle, Manager, PhysicalPosition, RunEvent, WebviewWindow, WebviewWindowBuilder, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, RunEvent, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
-// ---- helpers `session` expects at the crate root (the same as in `desktop`) ----
+// ---- helpers `session` expects at the crate root ----
 
 #[cfg(not(windows))]
 fn local_now() -> [u32; 7] {
@@ -69,7 +71,7 @@ fn wear_sensor_seen(s: &session::Snapshot) -> bool {
     true
 }
 
-/// `settings.json` in the user's config folder, shared with the other desktop apps.
+/// `settings.json` in the user's config folder.
 fn settings_path() -> Option<std::path::PathBuf> {
     #[cfg(windows)]
     let dir = std::env::var_os("APPDATA").map(|d| std::path::PathBuf::from(d).join("QuickBuds"));
@@ -136,6 +138,7 @@ pub fn tr(key: &str) -> String {
 // ---- windows ----
 
 /// Corner radius per window in logical px. The CSS uses the same values.
+#[cfg(not(windows))]
 fn radius(label: &str) -> i32 { if label == "panel" { 24 } else { 22 } }
 
 /// The window of this label. A window that is closed has no web engine running, so it is built again on demand.
@@ -158,36 +161,40 @@ fn style(w: &WebviewWindow, label: &str) {
         });
         let gw = w.gtk_window().expect("gtk window");
         // The compositor pins the panel to a corner (KDE, wlroots). Others place it themselves ([place_panel]).
-        if label == "panel" && gtk_layer_shell::is_supported() {
+        if matches!(label, "panel" | "popup") && gtk_layer_shell::is_supported() {
             use gtk::prelude::WidgetExt;
             use gtk_layer_shell::{KeyboardMode, Layer, LayerShell};
             // The layer role needs a window that is not realized, and the compositor needs a size to map it.
             gw.unrealize();
-            gw.set_size_request(350, 360);
+            gw.set_size_request(if label == "popup" { 340 } else { 350 }, if label == "popup" { 160 } else { 360 });
             gw.init_layer_shell();
             gw.set_layer(Layer::Overlay);
-            gw.set_namespace("quickbuds-panel");
-            gw.set_keyboard_mode(KeyboardMode::OnDemand);
-            anchor_panel(&gw, panel_corner(w));
+            gw.set_namespace(if label == "popup" { "quickbuds-popup" } else { "quickbuds-panel" });
+            // The popup never takes the keyboard focus.
+            gw.set_keyboard_mode(if label == "popup" { KeyboardMode::None } else { KeyboardMode::OnDemand });
+            anchor_panel(&gw, panel_corner(w), if label == "popup" { 0 } else { 12 });
         }
-        blur::enable(&gw, radius(label));
+        // The popup is a card with a margin in a transparent window: a blur would show as a box around it.
+        if label != "popup" { blur::enable(&gw, radius(label)); }
     }
     #[cfg(windows)]
     {
         use tauri::{utils::config::WindowEffectsConfig, window::Effect};
-        let _ = label;
-        let _ = w.set_effects(WindowEffectsConfig { effects: vec![Effect::Acrylic], state: None, radius: None, color: None, interactive: false });
+        // The panel gets no Acrylic: it fills the whole rectangular window, a grey box around the round card. The page tints itself (app.css).
+        if !matches!(label, "panel" | "popup") {
+            let _ = w.set_effects(WindowEffectsConfig { effects: vec![Effect::Acrylic], state: None, radius: None, color: None, interactive: false });
+        }
     }
     #[cfg(target_os = "macos")]
     {
         use tauri::{utils::config::WindowEffectsConfig, window::{Effect, EffectState}};
-        let _ = w.set_effects(WindowEffectsConfig {
+        if label != "popup" { let _ = w.set_effects(WindowEffectsConfig {
             effects: vec![Effect::Popover],
             state: Some(EffectState::Active),
             radius: Some(f64::from(radius(label))),
             color: None,
             interactive: false,
-        });
+        }); }
     }
     #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     let _ = (w, label);
@@ -196,6 +203,8 @@ fn style(w: &WebviewWindow, label: &str) {
 /// When the panel last closed because it lost focus. A click on the tray icon takes the focus first,
 /// so the click that closes the panel must not open it again.
 static PANEL_CLOSED: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
+/// When the panel last opened. On Linux a focus bounce right after opening must not close it again.
+static PANEL_OPENED: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
 /// What a window needs to open without a blank frame, and to give its web engine back when it stays hidden.
 struct Slot {
     /// A new window stays hidden until its page has drawn (`main_ready`, `fit_panel`).
@@ -213,6 +222,7 @@ static PANEL: Slot = Slot::new();
 fn show_panel(app: &AppHandle) {
     use std::sync::atomic::Ordering::SeqCst;
     if PANEL_CLOSED.lock().unwrap().is_some_and(|t| t.elapsed() < std::time::Duration::from_millis(300)) { return; }
+    *PANEL_OPENED.lock().unwrap() = Some(std::time::Instant::now());
     PANEL.gen.fetch_add(1, SeqCst);
     let fresh = app.get_webview_window("panel").is_none();
     let Some(p) = window(app, "panel") else { return };
@@ -272,14 +282,15 @@ fn corner_at(p: &WebviewWindow, x: f64, y: f64) -> Option<(bool, bool)> {
     Some((x - (mp.x as f64) < ms.width as f64 / 2.0, y - (mp.y as f64) < ms.height as f64 / 2.0))
 }
 
-/// Pins the layer-shell panel to a corner. The compositor keeps it clear of the taskbar, so the edge margin is 0.
+/// Pins a layer-shell window to a corner. The compositor keeps it clear of the taskbar, so the edge margin is 0.
+/// `side`: the margin to the left or right edge, in px.
 #[cfg(target_os = "linux")]
-fn anchor_panel(gw: &gtk::ApplicationWindow, (left, top): (bool, bool)) {
+fn anchor_panel(gw: &gtk::ApplicationWindow, (left, top): (bool, bool), side: i32) {
     use gtk_layer_shell::{Edge, LayerShell};
     gw.set_anchor(Edge::Top, top); gw.set_anchor(Edge::Bottom, !top);
     gw.set_anchor(Edge::Left, left); gw.set_anchor(Edge::Right, !left);
     gw.set_layer_shell_margin(if top { Edge::Top } else { Edge::Bottom }, 0);
-    gw.set_layer_shell_margin(if left { Edge::Left } else { Edge::Right }, 12);
+    gw.set_layer_shell_margin(if left { Edge::Left } else { Edge::Right }, side);
 }
 
 /// Puts the panel in a corner of the work area ([panel_corner]), clear of the taskbar, and shows it.
@@ -290,7 +301,7 @@ fn place_panel(p: &WebviewWindow) {
         use gtk_layer_shell::LayerShell;
         let win = p.clone();
         let _ = p.run_on_main_thread(move || {
-            if let Ok(g) = win.gtk_window() { if g.is_layer_window() { anchor_panel(&g, (left, top)); } }
+            if let Ok(g) = win.gtk_window() { if g.is_layer_window() { anchor_panel(&g, (left, top), 12); } }
         });
     }
     if let (Ok(Some(m)), Ok(size)) = (p.current_monitor(), p.outer_size()) {
@@ -300,6 +311,7 @@ fn place_panel(p: &WebviewWindow) {
         let y = if top { wa.position.y + margin } else { wa.position.y + wa.size.height as i32 - size.height as i32 - margin };
         let _ = p.set_position(PhysicalPosition::new(x, y));
     }
+    *PANEL_OPENED.lock().unwrap() = Some(std::time::Instant::now());
     let _ = p.show();
     let _ = p.set_focus();
 }
@@ -341,10 +353,15 @@ fn main_ready(app: AppHandle) {
 }
 
 /// The panel's "Open QuickBuds" button.
-#[tauri::command]
+/// `async`: it can build the main window, and on Windows that deadlocks WebView2 inside a synchronous command (a white, frozen window).
+/// `run_on_main_thread`: GTK calls must run on the main thread on Linux.
+#[tauri::command(async)]
 fn open_main(app: AppHandle) {
-    dismiss_panel(&app);
-    show_main(&app);
+    let h = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        dismiss_panel(&h);
+        show_main(&h);
+    });
 }
 
 #[tauri::command]
@@ -381,7 +398,9 @@ fn main_size(app: AppHandle, width: f64, height: f64) {
 #[tauri::command]
 fn fit_panel(app: AppHandle, height: f64) {
     let Some(p) = app.get_webview_window("panel") else { return };
-    let _ = p.set_size(tauri::LogicalSize::new(350.0, height));
+    // Whole physical pixels, rounded up: a logical size that rounds down at 125 % or 150 % scale leaves the content 1 px too tall for the window.
+    let scale = p.scale_factor().unwrap_or(1.0);
+    let _ = p.set_size(tauri::PhysicalSize::new((350.0 * scale).round() as u32, (height * scale).ceil() as u32));
     // A layer-shell surface takes its size from the size request.
     #[cfg(target_os = "linux")]
     {
@@ -426,31 +445,67 @@ fn main() {
     #[cfg(target_os = "linux")]
     gtk::glib::set_prgname(Some("quickbuds"));
     let app = tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![fit_panel, main_size, main_ready, open_main, quit, link::get_snapshot, link::get_log, link::send, link::get_strings, app::get_settings, app::set_setting, app::set_panel_corner, app::set_language, app::reset_install_id, app::open_url, app::set_autostart, app::update_check, app::update_install, app::report_preview, app::report_send, app::test_preview, app::js_log, app::crash_pending, app::crash_send, support::support_due, support::support_off])
+        .invoke_handler(tauri::generate_handler![fit_panel, main_size, main_ready, open_main, quit, link::get_snapshot, link::get_log, link::send, link::get_strings, app::get_settings, app::set_setting, app::set_panel_corner, app::set_language, app::reset_install_id, app::open_url, app::set_autostart, app::set_qs_card, app::fit_qs, popup::fit_popup, popup::close_popup, popup::popup_open, app::update_check, app::update_install, app::report_preview, app::report_send, app::test_preview, app::js_log, app::crash_pending, app::crash_send, support::support_due, support::support_off])
         .setup(move |app| {
             if let Some(l) = instance { serve_instance(app.handle().clone(), l); }
             hearing::init(app.handle());
             modeltest::init(app.handle());
+            popup::init(app.handle());
             link::start(app.handle());
             std::thread::spawn(app::ping);
+            let update_app = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_secs(5));
+                loop {
+                    if load_settings()["update_auto"].as_bool().unwrap_or(true) {
+                        let res = tauri::async_runtime::block_on(app::update_check());
+                        if res["newer"].as_bool() == Some(true) {
+                            let _ = update_app.emit("update-available", res);
+                        }
+                    }
+                    std::thread::sleep(std::time::Duration::from_secs(6 * 3600));
+                }
+            });
             // macOS: no Dock icon (an accessory app); the app lives in the menu bar.
             #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
 
-            // Windows and macOS: the icon opens the panel on a left or a right click. Linux has `tray.rs`.
+            // Windows and macOS: a left click opens the panel, a double click opens the app, a right click shows the menu. Linux has `tray.rs`.
             #[cfg(any(windows, target_os = "macos"))]
-            tauri::tray::TrayIconBuilder::new()
-                .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png")).expect("tray icon"))
-                .tooltip("QuickBuds")
-                .on_tray_icon_event(|tray, e| {
-                    if let tauri::tray::TrayIconEvent::Click { button_state: tauri::tray::MouseButtonState::Up, position, .. } = e {
-                        tray_click(position.x, position.y);
-                        show_panel(tray.app_handle());
-                    }
-                })
-                .build(app)?;
+            {
+                use tauri::menu::{Menu, MenuItem};
+                use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
+                let menu = Menu::with_items(app, &[
+                    &MenuItem::with_id(app, "quick", tr("tray_quick"), true, None::<&str>)?,
+                    &MenuItem::with_id(app, "open", tr("tray_open"), true, None::<&str>)?,
+                    &MenuItem::with_id(app, "quit", tr("tray_quit"), true, None::<&str>)?,
+                ])?;
+                tauri::tray::TrayIconBuilder::new()
+                    .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png")).expect("tray icon"))
+                    .tooltip("QuickBuds")
+                    .menu(&menu)
+                    .show_menu_on_left_click(false)
+                    .on_menu_event(|app, e| match e.id.as_ref() {
+                        "quick" => show_panel(app),
+                        "open" => open_main(app.clone()),
+                        _ => quit(app.clone()),
+                    })
+                    .on_tray_icon_event(|tray, e| match e {
+                        // The first click of a double click opens the panel; the second closes it again, then the app opens.
+                        TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, position, .. } => {
+                            tray_click(position.x, position.y);
+                            show_panel(tray.app_handle());
+                        }
+                        TrayIconEvent::DoubleClick { button: MouseButton::Left, .. } => open_main(tray.app_handle().clone()),
+                        _ => {}
+                    })
+                    .build(app)?;
+            }
             #[cfg(target_os = "linux")]
             tray::start(app.handle());
+            // Windows 11: the card next to the Quick Settings flyout.
+            #[cfg(windows)]
+            qs_card::start(app.handle());
 
             // `--panel` opens the quick panel at start, for tests on a desktop without tray clicks.
             if std::env::args().any(|a| a == "--panel") { show_panel(app.handle()); } else if !std::env::args().any(|a| a == "--tray") || crash::has_pending() { show_main(app.handle()); }
@@ -458,7 +513,10 @@ fn main() {
         })
         // The panel closes when the user clicks elsewhere: a closed window runs no web engine.
         .on_window_event(|w, e| match (w.label(), e) {
-            ("panel", WindowEvent::Focused(false)) => dismiss_panel(w.app_handle()),
+            ("panel", WindowEvent::Focused(false)) => {
+                if PANEL_OPENED.lock().unwrap().is_some_and(|t| t.elapsed() < std::time::Duration::from_millis(800)) { return; }
+                dismiss_panel(w.app_handle());
+            }
             // The close button hides the window; the tray keeps the app running.
             ("main", WindowEvent::CloseRequested { api, .. }) => { api.prevent_close(); hide_later(w.app_handle(), "main", &MAIN); }
             _ => {}

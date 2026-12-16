@@ -115,7 +115,8 @@ The A3953 has a gap whose length is the byte before its buttons minus 18 `[OPENS
 
 The group (`06 01`, `06 81`) differs per model. `models.rs` lists its fields: the byte, the part of the byte (whole,
 high or low nibble, bit 0 or 1), the values and the parent mode. A write changes one field and sends the whole
-group with `06 81`. Common fields:
+group with `06 81`. The driver then sends the state request `01 01`. Its copy of the group changes only from the buds' `06 01` push
+or the state packet; a second write before that starts from the group last sent. Common fields:
 
 | Key | Meaning |
 |---|---|
@@ -241,7 +242,7 @@ Android: the home rows (noise control, low latency = gaming mode, high-quality a
 connection, earbud settings) show when the model has the key, and four screens: `SoundcoreSettingsActivity`,
 `SoundcoreButtonsActivity`, `SoundcoreEqActivity`, `SoundcoreDualActivity`. The screens build their rows from the
 lists, so they hold no model table.
-The desktop app does not connect to Soundcore buds yet.
+Desktop: the link thread runs `core/src/soundcore/driver.rs`, and the Equalizer, Gestures and Earbud pages show its settings.
 
 ### Find device, fit test, HearID test
 

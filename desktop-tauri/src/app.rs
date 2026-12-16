@@ -13,7 +13,8 @@ pub const LANGUAGES: &[&str] = &[
 ];
 
 /// The settings the page may write, with the type each one holds.
-const KEYS: &[&str] = &["anc_pick_first", "usage_ping", "clear_battery", "dev_tools_button", "update_auto", "update_beta"];
+const KEYS: &[&str] = &["anc_pick_first", "usage_ping", "clear_battery", "dev_tools_button", "update_auto", "update_beta", "connect_popup"];
+const STR_KEYS: &[&str] = &["anc_on_connect"];
 
 /// A reply of the developer to a report of this install, from the daily count.
 static REPLY: Mutex<Option<String>> = Mutex::new(None);
@@ -49,11 +50,15 @@ pub fn get_settings() -> Value {
         "usage_ping": flag("usage_ping", true),
         "clear_battery": flag("clear_battery", false),
         "anc_pick_first": flag("anc_pick_first", false),
+        "connect_popup": flag("connect_popup", false),
         "dev_tools_button": flag("dev_tools_button", false),
         "update_auto": flag("update_auto", true),
         "update_beta": flag("update_beta", update::is_beta(env!("CARGO_PKG_VERSION"))),
+        "anc_on_connect": st["anc_on_connect"].as_str().unwrap_or(""),
         "panel_corner": st["panel_corner"].as_u64().filter(|&c| c <= 4).unwrap_or(0),
         "autostart": autostart_on(),
+        "qs_supported": qs_supported(),
+        "qs_card": qs_supported() && flag("qs_card", false),
         "reply": REPLY.lock().unwrap().clone(),
         "canInstall": update::can_install(),
     })
@@ -61,13 +66,44 @@ pub fn get_settings() -> Value {
 
 #[tauri::command]
 pub fn set_setting(key: String, value: Value) {
-    if KEYS.contains(&key.as_str()) && value.is_boolean() { crate::save_setting(&key, value); }
+    if (KEYS.contains(&key.as_str()) && value.is_boolean())
+        || (STR_KEYS.contains(&key.as_str()) && value.is_string())
+    {
+        crate::save_setting(&key, value);
+    }
 }
 
 /// App settings › Panel corner: 0 automatic, 1 top left, 2 top right, 3 bottom left, 4 bottom right.
 #[tauri::command]
 pub fn set_panel_corner(index: u64) {
     if index <= 4 { crate::save_setting("panel_corner", index.into()); }
+}
+
+/// Windows 11 has the Quick Settings flyout for the card (`qs_card.rs`).
+fn qs_supported() -> bool {
+    #[cfg(windows)]
+    { crate::qs_card::supported() }
+    #[cfg(not(windows))]
+    { false }
+}
+
+/// App settings › Show above Quick Settings (Windows 11 only).
+/// `async`: it can build a window, and on Windows that deadlocks WebView2 inside a synchronous command.
+#[tauri::command(async)]
+pub fn set_qs_card(app: AppHandle, on: bool) {
+    #[cfg(windows)]
+    crate::qs_card::set(&app, on);
+    #[cfg(not(windows))]
+    let _ = (app, on);
+}
+
+/// The Quick Settings card page has drawn or changed its height, in CSS px.
+#[tauri::command]
+pub fn fit_qs(height: f64) {
+    #[cfg(windows)]
+    crate::qs_card::fit(height);
+    #[cfg(not(windows))]
+    let _ = height;
 }
 
 /// Saves the language and tells every window to load its strings again.

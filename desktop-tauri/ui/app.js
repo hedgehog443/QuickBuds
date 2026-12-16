@@ -49,8 +49,17 @@ const I={
   chat:'<path d="M5,5h14a2,2 0,0 1,2,2v8a2,2 0,0 1,-2,2H11l-5,4v-4H5a2,2 0,0 1,-2,-2V7a2,2 0,0 1,2,-2z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   min:'<path d="M6 12h12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
   max:'<rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="none" stroke="#fff" stroke-width="1.6"/>',
+  expand:'<path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   tray:'<path d="M3,5h18v14H3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M13,12h5v4h-5z" fill="#fff"/>',
-  x:'<path d="M7 7l10 10M17 7 7 17" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+  x:'<path d="M7 7l10 10M17 7 7 17" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+  shield:'<path d="M12,2.5L4.5,5.8v5.7c0,4.9 3.2,9.3 7.5,10.5c4.3,-1.2 7.5,-5.6 7.5,-10.5V5.8L12,2.5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  connectMode:'<path d="M3.5,12h10 M10,8.5L13.5,12L10,15.5 M13,4.5a7.5,7.5 0 1,1 0,15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  popup:'<rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M7,9.5h10M7,14h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  beta:'<path d="M9,3h6 M10,3v5.5L5.2,17.8A2,2 0 0,0 7,20.5h10a2,2 0 0,0 1.8,-2.7L14,8.5V3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2,15.5h9.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  reset:'<path d="M20,12a8,8 0 1,1 -2.35,-5.65L20,8.7 M20,4v4.7h-4.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  eye:'<path d="M2,12C4.5,7.5 8,5 12,5s7.5,2.5 10,7c-2.5,4.5 -6,7 -10,7S4.5,16.5 2,12z M9,12a3,3 0,1 0,6 0a3,3 0,1 0,-6 0z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  eyeOff:'<path d="M2,12C4.5,7.5 8,5 12,5s7.5,2.5 10,7c-2.5,4.5 -6,7 -10,7S4.5,16.5 2,12z M9,12a3,3 0,1 0,6 0a3,3 0,1 0,-6 0z M4,4l16,16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  test:'<path d="M2.5,12h4l2.5,-6.5l4,13l3,-9l2,2.5h3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const BIG={
   budL:['0 0 176 272','<path d="M165.1 131.2a66 66 0 0 0 9-31 56 56 0 0 0-3.2-19.9 46 46 0 0 0-10.4-15.8 40 40 0 0 0-35-10.8 50 50 0 0 0-19 6.8 59 59 0 0 0-16.3 14 67 67 0 0 0-15.3 39.8 55 55 0 0 0 3.4 19.9A45 45 0 0 0 88.7 150a40 40 0 0 0 34.6 10.6 50 50 0 0 0 19-6.7 61 61 0 0 0 16.4-13.8 67 67 0 0 0 6.4-9M48.4 133c1.2.5 2.6.5 3.9.8q.8.7 1.1 1.7v101.1q.5 5.3 2 10.4 1 3 2.8 5.8a33 33 0 0 0 26.6 16 33 33 0 0 0 33.8-25.7q.8-3.6.8-7.2v-66.7l-1.8-2-11.8-1.4a48 48 0 0 1-19.3-9.7 47 47 0 0 1-12.9-17.5 55 55 0 0 1-4.7-22.9 68 68 0 0 1 9.5-34.9 73 73 0 0 1 24.4-25 59 59 0 0 1 21.7-8l12.4-.4 1.3-.9.6-1.6q-3-5-6.3-9.8a84 84 0 0 0-34-25.4 93 93 0 0 0-30.3-6.5Q61.7 3 55.3 4A63 63 0 0 0 32 12.2a62 62 0 0 0-19.3 18.5 67 67 0 0 0-10 23.5 59 59 0 0 0 4.7 36 79 79 0 0 0 16.1 23.4q5 5 10.5 9.4z" fill="#fff" fill-rule="evenodd"/>'],
@@ -109,7 +118,7 @@ const LANGS=['System default','English','简体中文','繁體中文','日本語
 
 /* ================= state ================= */
 const DEF={fblog:true,view:'window',page:'overview',style:'glass',theme:'oled',auto:true,autoDark:'oled',sysLight:false,colorMode:'wallpaper',accent:null,presets:[],active:null,editTok:2,
-  glassBg:'none',wall:0,uploadSeed:null,anc:1,level:1,lvLast:-1,ancPick:false,ll:false,hq:true,sp:false,hp:true,dual:false,wear:false,smart:false,svc:true,hide:false,devtools:false,tray:true,count:true,upd:true,
+  glassBg:'none',wall:0,uploadSeed:null,anc:1,level:1,lvLast:-1,ancPick:false,ll:false,hq:true,sp:false,hp:true,dual:false,wear:false,smart:false,svc:true,qs:true,popup:false,hide:false,devtools:false,tray:true,count:true,upd:true,beta:false,
   eqPreset:'GoodEQ',custom:['GoodEQ',null,null],cg:{GoodEQ:[-1,-1,1,3,2,6]},budState:'case',gains:[-1,-1,1,3,2,6],bass:true,bassLv:2,alert:85,showL:true,showR:true,lang:0,recent:[],model:'auto',size:'l',
   gest:{L:['none','play','none','vol','off','none','none'],R:['none','play','none','vol','off','none','none']}};
 let S=JSON.parse(JSON.stringify(DEF)), uploadUrl=null;
@@ -201,7 +210,8 @@ const PATTERNS={
   cog:[17,17,(x,y)=>{const dx=x-8,dy=y-8,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)+Math.PI/2,off=Math.abs(a-Math.round(a/(Math.PI/3))*(Math.PI/3));return (d>=3.6&&d<=5.9)||(d>=5.5&&d<=8.4&&off<=0.27);}],
   x:strokes(1.0,[2.5,2.5,12.5,12.5],[12.5,2.5,2.5,12.5]),
   min:[15,15,(x,y)=>y===7&&x>=3&&x<=11],
-  max:[15,15,(x,y)=>(x>=3&&x<=11&&y>=3&&y<=11)&&(x===3||x===11||y===3||y===11)]
+  max:[15,15,(x,y)=>(x>=3&&x<=11&&y>=3&&y<=11)&&(x===3||x===11||y===3||y===11)],
+  expand:[9,9,(x,y)=>['.....####','.......##','......#.#','.....#..#','.........','#..#.....','#.#......','##.......','####.....'][y][x]==='#']
 };
 /* Hand-drawn pixel icons, 9 x 9 cells: a sampled vector has too few dots at 1x and turns into a blob. */
 const bm=r=>[r[0].length,r.length,(x,y)=>r[y][x]==='#'];
@@ -234,7 +244,15 @@ const HAND={
   language:bm(['..#####..','.#..#..#.','#...#...#','#########','#...#...#','#...#...#','.#..#..#.','..#####..','.........']),
   chat:bm(['.........','#########','#.......#','#.......#','#.......#','#########','..#......','.#.......','.........']),
   warn:bm(['....#....','...#.#...','...#.#...','..#.#.#..','..#.#.#..','.#..#..#.','.#.....#.','#########','.........']),
-  volume:bm(['.........','...#.....','..##..#..','.###...#.','####...#.','.###...#.','..##..#..','...#.....','.........'])
+  volume:bm(['.........','...#.....','..##..#..','.###...#.','####...#.','.###...#.','..##..#..','...#.....','.........']),
+  shield:bm(['.#######.','#.......#','#.......#','#.......#','.#.....#.','.#.....#.','..#...#..','...#.#...','....#....']),
+  connectMode:bm(['....###..','.......#.','.#......#','..#.....#','####....#','..#.....#','.#......#','.......#.','....###..']),
+  popup:bm(['.........','.#######.','#.......#','#.#####.#','#.......#','#.###...#','#.......#','.#######.','.........']),
+  beta:bm(['..#####..','...#.#...','...#.#...','..#...#..','.#.....#.','#.......#','#.#####.#','#.......#','.#######.']),
+  reset:bm(['..#####..','.#.....#.','#.....###','#......#.','#........','#.......#','#.......#','.#.....#.','..#####..']),
+  eye:bm(['.........','.........','..#####..','.#.....#.','#..###..#','.#.....#.','..#####..','.........','.........']),
+  eyeOff:bm(['.........','.#.......','..#####..','.#.#...#.','#...#...#','.#...#.#.','..#####..','.......#.','.........']),
+  test:bm(['.........','...#.....','...#.....','..#.#....','##..#..##','....#.#..','.....#...','.....#...','.........'])
 };
 Object.assign(PATTERNS,HAND);
 function patternDots(key,size){const[cols,rows,f]=PATTERNS[key];const cells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(f(x,y))cells.push([x,y]);
@@ -285,16 +303,16 @@ function ring(g,pct,label,sub){const none=pct==null;if(none)pct=0;const len=213.
 function segm(key,items,extra=''){return `<div class="seg ${extra}" data-seg="${key}" role="radiogroup" style="--n:${items.length}"><span class="ind"></span>${items.map(([i,l],n)=>`<button class="cell press" role="radio" data-act="pick" data-k="${key}" data-v="${n}">${i?ic(i):''}${l}</button>`).join('')}</div>`;}
 const ancCard=()=>`<div class="card">${segm('anc',[['off',$t('anc_seg_off')],['anc',$t('anc_seg_anc')],['adaptive',$t('anc_seg_adapt')],['transp',$t('anc_seg_trans')]],'big')}${segm('level',[['low',$t('anc_mode_low')],['anc',$t('anc_mode_medium')],['high',$t('anc_mode_high')],['smart',$t('anc_mode_smart')]],'lvls big')}</div>`;
 const LBL={};
-const lbl=k=>({ll:$t('row_game_title'),hq:$t('row_hires_title'),sp:$t('row_spatial_title'),hp:$t('row_golden_title'),auto:$t('theme_auto'),dual:$t('dual_title'),wear:$t('wear_firmware_title'),svc:$t('desktop_autostart_title','Start with your computer'),hide:$t('settings_clear_battery_title'),devtools:$t('settings_devtools_title'),count:$t('settings_ping_title'),upd:$t('update_auto_title'),beta:$t('update_beta_title'),bass:$t('eq_basswave'),wind:$t('row_wind_noise_title'),fblog:$t('problem_log_title')})[k]||k;
+const lbl=k=>({ll:$t('row_game_title'),hq:$t('row_hires_title'),sp:$t('row_spatial_title'),hp:$t('row_golden_title'),auto:$t('theme_auto'),dual:$t('dual_title'),wear:$t('wear_firmware_title'),svc:$t('desktop_autostart_title','Start with your computer'),hide:$t('settings_clear_battery_title'),qs:$t('qs_card_title'),popup:$t('settings_connect_popup_title'),devtools:$t('settings_devtools_title'),count:$t('settings_ping_title'),upd:$t('update_auto_title'),beta:$t('update_beta_title'),bass:$t('eq_basswave'),wind:$t('row_wind_noise_title'),fblog:$t('problem_log_title')})[k]||k;
 const sw=k=>`<button class="sw" role="switch" data-act="toggle" data-k="${k}" aria-label="${lbl(k)}"></button>`;
 const swRow=(i,t,s,k)=>`<div class="row">${i?ic(i):''}<div class="txt"><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div>${sw(k)}</div>`;
 const navRow=(i,t,s,act)=>`<button class="row press" ${act}>${ic(i)}<div class="txt"><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div>${ic('chev','ch')}</button>`;
 const srow=(t,s,ctrl,id='')=>`<div class="srow"${id?` id="${id}"`:''}><div class="txt"><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div><div class="ctrl">${ctrl}</div></div>`;
 const back=(to,label)=>`<button class="btn icon press" data-act="page" data-v="${to}" aria-label="Back to ${label}">${ic('back')}</button>`;
 const PAGES=[['overview','battery','desktop_nav_overview'],['eq','eq','eq_title'],['hearing','hearing','row_golden_title'],['gestures','gesture','row_gesture_title'],['earbud','earbud','earbuds_title']];
-const APPPAGES=[['appearance','palette','settings_appearance'],['settings','cog','desktop_nav_app_settings'],['update','update','update_title'],['about','info','settings_about_title']];
+const APPPAGES=[['appearance','palette','settings_appearance'],['settings','cog','desktop_nav_app_settings'],['update','update','update_title'],['privacy','shield','about_privacy_title'],['about','info','settings_about_title']];
 const NAVOF={};
-const ORDER=['overview','eq','hearing','gestures','earbud','appearance','settings','update','about','dev','feedback','test'];
+const ORDER=['overview','eq','hearing','gestures','earbud','appearance','settings','update','privacy','about','dev','feedback','test'];
 
 /* equalizer geometry */
 const FREQS=['62','250','1k','4k','8k','16k'];
@@ -316,7 +334,7 @@ function buildWindow(){
     <div style="flex:1"></div>
     ${nav(['dev','dev','action_dev_tools'])}
     ${nav(['feedback','chat','problem_title'])}
-    ${nav(['test','earbud','test_title'])}
+    ${nav(['test','test','test_title'])}
     <div class="connf"><span class="cdot"></span><div class="txt"><div class="t" data-cn>QuickBuds</div><div class="s" data-cs>Disconnected</div></div>
       <button class="btn icon press" data-act="conn" data-conn aria-label="Connect or disconnect">${ic('power')}</button></div>
   </nav>
@@ -451,11 +469,13 @@ function buildWindow(){
     <div class="group">
       <div class="row">${ic('language')}<div class="txt"><div class="t">${$t('settings_language_title')}</div></div><button class="sel press pick" data-act="langdlg" id="langBtn" style="width:200px">${$t('language_system')}</button></div>
       ${swRow('power',$t('desktop_autostart_title','Start with your computer'),$t('desktop_autostart_sub','Opens in the tray when you sign in'),'svc')}
+      <div class="row" id="qsRow" hidden>${ic('tray')}<div class="txt"><div class="t">${$t('qs_card_title')} ${$t('experimental_tag')}</div><div class="s">${$t('qs_card_sub')}</div></div>${sw('qs')}</div>
+      ${swRow('tray',$t('settings_connect_popup_title')+' '+$t('experimental_tag'),$t('settings_connect_popup_sub'),'popup')}
       <div class="row">${ic('tray')}<div class="txt"><div class="t">${$t('panel_corner_title')}</div><div class="s">${$t('panel_corner_sub')}</div></div><button class="sel press pick" data-act="cornerdlg" id="cornerBtn" style="width:200px">${$t('panel_corner_auto')}</button></div>
+      <div class="row">${ic('connectMode')}<div class="txt"><div class="t">${$t('settings_anc_connect_title','Noise control on connect')}</div><div class="s">${$t('settings_anc_connect_sub','Choose what mode to apply when earbuds connect')}</div></div><button class="sel press pick" data-act="ancconndlg" id="ancConnBtn" style="width:200px">${$t('anc_connect_keep',"Keep earbuds' mode")}</button></div>
       ${swRow('anc',$t('settings_anc_pick_title'),$t('settings_anc_pick_sub'),'ancPick')}
       ${swRow('battery',$t('settings_clear_battery_title'),$t('settings_clear_battery_sub'),'hide')}
       ${swRow('dev',$t('settings_devtools_title'),$t('desktop_devtools_sub','Show Dev tools in the menu on the left'),'devtools')}
-      ${swRow('info',$t('settings_ping_title'),$t('settings_ping_sub'),'count')}
       <button class="row press" data-act="known">${ic('warn')}<div class="txt"><div class="t">${$t('settings_issues_title')}</div><div class="s">${$t('settings_issues_sub')}</div></div>${ic('chev','ch')}</button>
     </div>
   </section>
@@ -464,9 +484,23 @@ function buildWindow(){
     <div class="ph"><h2>${$t('update_title')}</h2></div>
     <div class="card pad updc"><div class="updv"><div><div class="s">${$t('update_installed')}</div><div class="pct" id="updInst">–</div></div><div><div class="s">${$t('update_latest')}</div><div class="pct" id="updLatest">–</div></div></div>
       <div class="s" id="updStatus"></div><div class="updact"><button class="btn pri press" id="updBtn" data-act="updgo">${$t('update_check')}</button><div class="prog" id="updProg" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
-    <div class="group"><div class="row">${ic('update')}<div class="txt"><div class="t">${$t('update_auto_title')}</div><div class="s">${$t('update_auto_sub')}</div></div>${sw('upd')}</div><div class="row">${ic('update')}<div class="txt"><div class="t">${$t('update_beta_title')}</div><div class="s">${$t('update_beta_sub')}</div></div>${sw('beta')}</div></div>
+    <div class="group"><div class="row">${ic('update')}<div class="txt"><div class="t">${$t('update_auto_title')}</div><div class="s">${$t('update_auto_sub')}</div></div>${sw('upd')}</div><div class="row">${ic('beta')}<div class="txt"><div class="t">${$t('update_beta_title')}</div><div class="s">${$t('update_beta_sub')}</div></div>${sw('beta')}</div></div>
     <div class="lbl">${$t('update_notes')}</div>
     <div class="card pad prose" id="updNotes">${$t('update_no_notes')}</div>
+  </section>
+
+  <section class="page" data-page="privacy" hidden>
+    <div class="ph"><h2>${$t('about_privacy_title')}</h2></div>
+    <div class="card pad prose">${$t('about_privacy_body')}</div>
+    <div class="group">
+      ${swRow('eye',$t('settings_ping_title'),$t('settings_ping_sub'),'count')}
+      ${swRow('update',$t('update_auto_title'),$t('update_auto_sub'),'upd')}
+      ${swRow('beta',$t('update_beta_title'),$t('update_beta_sub'),'beta')}
+    </div>
+    <div class="group">
+      <div class="row">${ic('eyeOff')}<div class="txt"><div class="t">${$t('privacy_disable_all','Disable all online features')}</div><div class="s">${$t('privacy_disable_all_sub','Turn off install count, automatic update checks, and beta updates')}</div></div><button class="btn press" data-act="privacyoff">${$t('privacy_disable_all','Disable all online features')}</button></div>
+      <div class="row">${ic('reset')}<div class="txt"><div class="t">${$t('about_privacy_reset')}</div><div class="s">${$t('about_privacy_reset_sub')}</div></div><button class="btn press" data-act="resetid">${$t('about_privacy_reset')}</button></div>
+    </div>
   </section>
 
   <section class="page" data-page="about" hidden>
@@ -474,19 +508,17 @@ function buildWindow(){
       <div class="herot"><div class="t" style="font-size:17px;font-weight:400">${$t('app_name')} <span class="s" id="aboutVer" style="display:inline;font-size:12px;font-weight:400"></span></div><div class="s" style="font-size:12px">${$t('about_tagline')}</div></div></div>
     <div class="btnrow"><button class="btn press" data-act="url" data-v="https://github.com/spizganed/QuickBuds">${ic('github')}GitHub</button><button class="btn press" data-act="url" data-v="https://ko-fi.com/spizganed">${ic('kofi')}Ko-fi</button><button class="btn press" data-act="url" data-v="https://discord.gg/pvsnEf9TrZ">${ic('discord')}Discord</button></div>
     <div id="replyBox" hidden><div class="lbl">${$t('reply_title')}</div><div class="card pad prose"></div></div>
-    <div class="cols st">
-      <div class="col"><div class="lbl">${$t('about_license_title')}</div><div class="card pad prose" style="flex:1">${$t('about_license_body')}</div></div>
-      <div class="col"><div class="lbl">${$t('about_privacy_title')}</div><div class="card pad prose" style="flex:1">${$t('about_privacy_body')}</div></div>
-    </div>
-    <div class="group"><div class="row">${ic('info')}<div class="txt"><div class="t">${$t('about_privacy_reset')}</div><div class="s">${$t('about_privacy_reset_sub')}</div></div><button class="btn press" data-act="resetid">${$t('about_privacy_reset')}</button></div></div>
+    <div class="col"><div class="lbl">${$t('about_license_title')}</div><div class="card pad prose">${$t('about_license_body')}</div></div>
   </section>
   </main>
   <div class="toast" role="status" aria-live="polite"></div>`;
 }
 function buildTray(){
+  if(document.documentElement.classList.contains('qswin')){buildQs();return;}
+  if(document.documentElement.classList.contains('popwin')){buildPopup();return;}
   document.getElementById('tray').innerHTML=`
     <div class="thead"><div class="nm"><button class="mname press" data-act="model" aria-label="${$t('model_title')}"><span data-model>OnePlus Buds 4</span>${ic('chev','dn')}</button></div>
-      <button class="btn icon press" data-act="openapp" title="${$t('tray_open')}" aria-label="${$t('tray_open')}">${ic('max')}</button><button class="btn icon press" data-act="quitapp" title="${$t('tray_quit')}" aria-label="${$t('tray_quit')}">${ic('power')}</button></div>
+      <button class="btn icon press" data-act="openapp" title="${$t('tray_open')}" aria-label="${$t('tray_open')}">${ic('expand')}</button><button class="btn icon press" data-act="quitapp" title="${$t('tray_quit')}" aria-label="${$t('tray_quit')}">${ic('power')}</button></div>
     <div class="card budsw tb"><div class="bwr" data-buds></div></div>
     ${ancCard()}
     <div class="group">${swRow('bolt','Low latency mode','','ll')}</div>
@@ -494,9 +526,30 @@ function buildTray(){
 document.getElementById('tbIcon').innerHTML=ic('earbud');
 }
 
+/* The connect popup (src/popup.rs), as the phone's (ConnectPopup.kt): the left bud, the case and the right bud, each a
+   glyph, its level and its name, then the model name centred below them. */
+function buildPopup(){
+  document.getElementById('tray').innerHTML=`<div class="ppbat" data-ppbat></div><div class="pph"><div class="t" data-cn>QuickBuds</div></div>`;
+}
+function renderPopBat(d){const one=(g,pct,name)=>`<div class="ppb${pct==null?' none':''}"><div class="ppi">${ic(g)}</div><span class="t">${pct==null?'—':pct+'%'}</span><span class="s">${esc(name)}</span></div>`;
+  document.querySelectorAll('[data-ppbat]').forEach(w=>{w.innerHTML=d.neck?one('neck',d.L[0],$t('problem_cat_battery')):one('budL',d.L[0],$t('status_left'))+one('case',d.C[0],$t('status_case'))+one('budR',d.R[0],$t('status_right'));});}
+
+/* The Windows 11 Quick Settings card (src/qs_card.rs): name, state and codec, battery, noise control and its level. */
+function buildQs(){
+  document.getElementById('tray').innerHTML=`
+    <div class="thead qhead">${ic('earbud')}<div class="txt"><div class="t" data-cn>QuickBuds</div><div class="s"><span data-cs></span><span class="qchip" data-codec hidden></span></div></div>
+      <button class="btn icon press" data-act="openapp" title="${$t('tray_open')}" aria-label="${$t('tray_open')}">${ic('expand')}</button></div>
+    <div class="qbat" data-qbat></div>
+    <div class="qanc card"><div class="qlbl">${$t('anc_section')}</div>${segm('anc',[['off',$t('anc_seg_off')],['anc',$t('anc_seg_anc')],['adaptive',$t('anc_seg_adapt')],['transp',$t('anc_seg_trans')]],'txt')}
+      <div class="qlv"><div class="qlbl">${$t('qs_anc_level')}</div>${segm('level',[[0,$t('anc_mode_low')],[0,$t('anc_mode_medium')],[0,$t('anc_mode_high')],[0,$t('anc_mode_smart')]],'txt')}</div></div>
+    <div class="toast" role="status" aria-live="polite"></div>`;
+}
+function renderQsBat(d){const one=(g,[pct],name)=>`<div class="qb">${ic(g)}<span class="s">${name}</span><span class="t">${pct==null?'–':pct+'%'}</span></div>`;
+  document.querySelectorAll('[data-qbat]').forEach(w=>{w.innerHTML=d.neck?one('neck',[d.L[0]],$t('problem_cat_battery')):one('budL',d.L,$t('status_left'))+one('budR',d.R,$t('status_right'))+one('case',d.C,$t('status_case'));});}
+
 /* ================= page content that follows the state ================= */
 const BUDS={case:{L:[100,'In case'],R:[100,'In case'],C:[60,'Charging case']},ears:{L:[82,'In ear'],R:[79,'In ear'],C:[60,'Charging case']},mixed:{L:[82,'In ear'],R:[100,'In case'],C:[60,'Charging case']}};
-function renderBuds(){const d=window.QBLIVE?QBLIVE.buds():(BUDS[S.budState]||BUDS.case);
+function renderBuds(){const d=window.QBLIVE?QBLIVE.buds():(BUDS[S.budState]||BUDS.case);renderQsBat(d);renderPopBat(d);
   // A bud's label is its wear state (In ear, Out of ear, In case); the case has no state to read, so it keeps its name.
   const lab=(g,st,name)=>g!=='case'&&st?st:name;
   const one=(g,[pct,st],name)=>`<div class="bud">${ring(g,pct,name,'')}<div class="bst"><span class="t">${esc(lab(g,st,name))}</span></div></div>`;
@@ -624,7 +677,7 @@ function setSeg(key,idx){document.querySelectorAll(`.seg[data-seg="${key}"]`).fo
 function sync(p){
   segShow('anc',S.ancHas);segShow('level',S.lvHas);
   document.querySelectorAll('.seg[data-seg=anc]').forEach(s=>{const c=s.closest('.card');if(c)c.hidden=!!S.ancHas&&!S.ancHas.some(Boolean);});
-  setSeg('anc',S.anc);setSeg('level',S.level);document.querySelectorAll('.seg.lvls').forEach(x=>slide(x,S.anc===1&&lvMany()));
+  setSeg('anc',S.anc);setSeg('level',S.level);document.querySelectorAll('.seg.lvls,.qlv').forEach(x=>slide(x,S.anc===1&&lvMany()));
   setSeg('style',STYLES.indexOf(S.style));setSeg('colorMode',MODES.indexOf(S.colorMode));setSeg('theme',S.colorMode==='palette'?-1:THEMES.indexOf(activeId()));setSeg('fbtab',S.page==='test'?1:0);
   document.querySelectorAll('.sw[data-k],.qt[data-k]').forEach(b=>b.setAttribute('aria-checked',String(!!S[b.dataset.k])));
   const bt=document.getElementById('bassT');if(bt){bt.value=S.bassLv;bt.style.setProperty('--p',S.bassLv/3*100+'%');document.getElementById('bassTV').textContent='+'+S.bassLv;}
@@ -717,10 +770,11 @@ function fitDialog(){dialog(`<h3>Earbud fit test</h3><div class="fitbuds"><div c
 function langDialog(){dialog(`<h3>Language</h3><div class="langs">${LANGS.map((l,i)=>`<button class="lang press" data-lang="${i}" aria-pressed="${S.lang===i}">${l}</button>`).join('')}</div><div class="acts"><button class="btn press" data-close>Done</button></div>`,
   (d,close)=>d.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;S.lang=+b.dataset.lang;d.querySelectorAll('.lang').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();pixelize(d);}));}
 /* one list dialog, like the app's: tap a choice, the highlight glides to it, Done applies */
+// The title and the labels are plain text: a label can be a Bluetooth name from another device.
 function pickDialog(title,opts,cur,onDone,cls=''){let v=String(cur);
   // The options are the same rows as the Equalizer presets, so they follow the style, the theme and the colours.
   const mark=b=>{b.parentNode.querySelectorAll('.pkopt').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));const c=x.querySelector('.ch');if(on&&!c)x.insertAdjacentHTML('beforeend',ic('check','ch'));if(!on&&c)c.remove();});};
-  dialog(`<h3>${title}</h3><div class="group opts ${cls}${opts.length>5&&!cls.includes('scroll')?' many':''}">${opts.map(([k,l])=>`<button class="row press pkopt" data-o="${esc(String(k))}" aria-pressed="${String(k)===v}"><div class="txt"><div class="t">${l}</div></div>${String(k)===v?ic('check','ch'):''}</button>`).join('')}</div>
+  dialog(`<h3>${esc(title)}</h3><div class="group opts ${cls}${opts.length>5&&!cls.includes('scroll')?' many':''}">${opts.map(([k,l])=>`<button class="row press pkopt" data-o="${esc(String(k))}" aria-pressed="${String(k)===v}"><div class="txt"><div class="t">${esc(l)}</div></div>${String(k)===v?ic('check','ch'):''}</button>`).join('')}</div>
     <div class="acts two"><button class="btn press" data-close>${$t('dialog_cancel')}</button><button class="btn pri press" id="pkDone">Done</button></div>`,
   (d,close)=>{d.classList.add('pk');
     d.addEventListener('click',e=>{const b=e.target.closest('.pkopt');if(!b)return;v=b.dataset.o;mark(b);});
@@ -736,10 +790,14 @@ function knownDialog(){dialog(`<h3>Known issues</h3><div class="group"><div clas
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.act,v=b.dataset.v,k=b.dataset.k;
   if(a==='pick'){const i=+v;
-    if(k==='anc'){const enter=i===1&&S.anc!==1;S.anc=i;
-      // ANC applies the last level. With "pick first" and more than one level, nothing goes out until a level is picked.
-      if(enter&&!(window.QBLIVE&&QBLIVE.sc))S.level=S.ancPick&&lvMany()?-1:lvLast();if(!enter||S.level>=0)window.QBLIVE&&QBLIVE.sendAnc();apply();requestAnimationFrame(()=>pixelize(document));return;}
-    if(k==='level'){S.level=S.lvLast=i;if(S.anc===1)window.QBLIVE&&QBLIVE.sendAnc();apply();return;}
+    if(k==='anc'){const enter=i===1&&S.anc!==1,sc=window.QBLIVE&&QBLIVE.sc;
+      // ANC applies the last level. With "pick first" and more than one level, ANC lights up and nothing goes out until a level is picked.
+      // A sent mode shows only when the buds report it (the snapshot). With no link (the preview) the pick shows at once.
+      const lv=enter&&!sc?(S.ancPick&&lvMany()?-1:lvLast()):S.level;
+      // Pick first: ANC stays lit locally (QBLIVE.ancAwait, not saved) while snapshots still carry the old mode.
+      if(!window.QBLIVE||i===1&&!sc&&lv<0){S.anc=i;S.level=lv;if(window.QBLIVE)QBLIVE.ancAwait={from:QBLIVE.ancNow||''};}else{QBLIVE.ancAwait=null;QBLIVE.sendAnc(i,lv);}
+      apply();requestAnimationFrame(()=>pixelize(document));return;}
+    if(k==='level'){if(!window.QBLIVE)S.level=S.lvLast=i;else if(S.anc===1){QBLIVE.ancAwait=null;QBLIVE.sendAnc(1,i);}apply();return;}
     if(k==='fbtab'){go(i?'test':'feedback');return;}
     if(k==='style'){reveal(ev,()=>{S.style=STYLES[i];apply();});return;}
     if(k==='colorMode'){reveal(ev,()=>{S.colorMode=MODES[i];if(S.colorMode==='palette'&&!S.active&&S.presets[0])S.active=S.presets[0].id;apply();renderColorPanel();});return;}
@@ -807,6 +865,7 @@ document.addEventListener('click',ev=>{
   if(a==='model'){if(window.QBLIVE&&QBLIVE.sc)return;window.QBLIVE&&QBLIVE.models?QBLIVE.modelDialog():modelDialog();return;}
   if(a==='langdlg'){window.QBLIVE&&QBLIVE.langDialog?QBLIVE.langDialog():langPick();return;}
   if(a==='cornerdlg'){window.QBLIVE&&QBLIVE.cornerDialog&&QBLIVE.cornerDialog();return;}
+  if(a==='ancconndlg'){window.QBLIVE&&QBLIVE.ancConnDialog&&QBLIVE.ancConnDialog();return;}
   if(a==='gpick'){const i=+v,side=b.dataset.side,g=GROWS[i];pickDialog(`${g[1]} · ${side==='L'?'left':'right'} earbud`,g[2].map(x=>[x,ACTS[x]]),S.gest[side][i],x=>{S.gest[side][i]=x;save();renderGestures();pixelize(document.getElementById('gt'));toast(`${g[1]} on the ${side==='L'?'left':'right'} earbud: ${ACTS[x]}.`);});return;}
   if(a==='devreconnect'&&window.QBLIVE){QBLIVE.send({t:'disconnect'});QBLIVE.send({t:'connect'});return;}
   if(a==='devdisc'&&window.QBLIVE){QBLIVE.send({t:'disconnect'});return;}
@@ -819,9 +878,12 @@ document.addEventListener('click',ev=>{
     if(a==='tmark'){QBLIVE.send({t:'test_mark',i:+b.dataset.i,mark:+b.dataset.m});return;}
     if(a==='tprev'){QBLIVE.testPreview();return;}
     if(a==='tsend'){QBLIVE.send({t:'test_send'});return;}
+    if(a==='tskip'){QBLIVE.send({t:'test_skip'});return;}
+    if(a==='tstop'){QBLIVE.send({t:'test_stop'});return;}
     if(a==='url'){window.__TAURI__.core.invoke('open_url',{url:v});return;}
     if(a==='resetid'){window.__TAURI__.core.invoke('reset_install_id');toast($t('about_privacy_reset_done'));return;}
   }
+  if(a==='privacyoff'){S.count=false;S.upd=false;S.beta=false;if(window.QBLIVE&&QBLIVE.setting){QBLIVE.setting('count',false);QBLIVE.setting('upd',false);QBLIVE.setting('beta',false);}apply();toast($t('privacy_all_disabled','All online features turned off'));return;}
   if(a==='conn'){if(window.QBLIVE)QBLIVE.toggleConn();return;}
   if(a==='openwin'){setView('window');return;}
   if(a==='openapp'){if(window.__TAURI__)window.__TAURI__.core.invoke('open_main');else setView('window');return;}
@@ -899,7 +961,7 @@ if(window.__TAURI__){
     live:false,eq:null,earbud:null,
     send:c=>T.core.invoke('send',{cmd:c}),
     toggleConn(){this.send({t:snap&&snap.status==='on'?'disconnect':'connect'});},
-    sendAnc(){const m=S.anc===0?'Off':S.anc===1?(this.sc?'ANC':LV[S.level]):S.anc===2?'Adaptive':'Transparency';this.send({t:'anc',mode:m});},
+    sendAnc(a,lv){const m=a===0?'Off':a===1?(this.sc?'ANC':LV[lv]):a===2?'Adaptive':'Transparency';if(m)this.send({t:'anc',mode:m});},
     buds(){const b=snap&&snap.status==='on'&&snap.battery||[null,null,null],w=snap?snap.wear:[0,0,0];
       const one=(i)=>[b[i]?b[i].level:null,i===2?'':wearText(w[i],b[i]&&b[i].charging)];
       // A neckband (oneButton): one battery, no wear state (report 223).
@@ -958,10 +1020,16 @@ if(window.__TAURI__){
     fade('[data-ca]',s.status==='on'?s.t.disconnect:s.status==='connecting'?s.t.connecting:s.t.connect);
     fade('[data-cs]',s.status==='on'?s.t.on:s.status==='connecting'?s.t.connecting:s.t.off);
     document.querySelectorAll('[data-cn]').forEach(e=>e.textContent=s.model||s.name||'QuickBuds');
+    {const cd=s.status==='on'&&s.earbudx&&s.earbudx.hq&&s.earbudx.hq.codec;document.querySelectorAll('[data-codec]').forEach(e=>{e.hidden=!cd;if(cd)e.textContent=cd;});}
     document.documentElement.classList.toggle('cing',s.status==='connecting');
-    if(s.status==='on'&&s.anc){
-      if(s.anc==='Off')S.anc=0;else if(s.anc.startsWith('ANC')){S.anc=1;const i=LV.indexOf(s.anc);if(i>=0)S.level=S.lvLast=i;}
-      else if(s.anc==='Adaptive')S.anc=2;else if(s.anc==='Transparency')S.anc=3;}
+    // The user's pick shows until the buds settle it (ancPending), else the buds' mode. A pick-first ANC with no
+    // level yet holds while snapshots still carry the mode of the pick.
+    QBLIVE.ancNow=s.anc||'';
+    if(QBLIVE.ancAwait&&(s.status!=='on'||s.ancPending||(s.anc||'')!==QBLIVE.ancAwait.from))QBLIVE.ancAwait=null;
+    {const m=s.ancPending||s.anc;
+    if(s.status==='on'&&m&&!QBLIVE.ancAwait){
+      if(m==='Off')S.anc=0;else if(m.startsWith('ANC')){S.anc=1;const i=LV.indexOf(m);if(i>=0){S.level=i;if(!s.ancPending)S.lvLast=i;}}
+      else if(m==='Adaptive')S.anc=2;else if(m==='Transparency')S.anc=3;}}
     // Only the modes and levels these buds have (report 195). Not connected: all, as a preview.
     if(s.status==='on'&&s.has){S.ancHas=[s.has.off,s.has.anc,s.has.adaptive,s.has.transparency];S.lvHas=LV.map(l=>(s.levels||[]).includes(l));}
     // The tapped value holds while the buds have not answered (at least 2.5 s, longer while the engine waits).
@@ -1197,7 +1265,7 @@ if(window.__TAURI__){
   const scSet=(key,value)=>send({t:'sc',key,value});
   QBLIVE.scGo={};
   // A list dialog with plain text; a message goes under the title. Nothing is sent when the choice stays the same.
-  const scChoose=(title,opts,cur,onDone,msg)=>{pickDialog(esc(title),opts.map(([k,l])=>[k,esc(l)]),cur,v=>{if(v!==String(cur))onDone(v);});
+  const scChoose=(title,opts,cur,onDone,msg)=>{pickDialog(title,opts,cur,v=>{if(v!==String(cur))onDone(v);});
     if(msg){const h=[...document.querySelectorAll('.scrim h3')].pop();if(h)h.insertAdjacentHTML('afterend',`<div class="s" style="text-align:center;margin:0 0 6px">${esc(msg)}</div>`);}};
   const scMode=(s,k)=>arr(s.modes).find(m=>m.key===k);
   const VAL={transport:'sc_anc_transport',outdoor:'sc_anc_outdoor',indoor:'sc_anc_indoor',custom:'sc_anc_custom',manual:'sc_anc_manual',adaptive:'sc_anc_adaptive',multiScene:'sc_anc_multi_scene',full:'sc_transparency_full',vocal:'sc_transparency_vocal',talk:'sc_transparency_talk',plane:'sc_transport_plane',train:'sc_transport_train',bus:'sc_transport_bus',car:'sc_transport_car',weak:'sc_level_weak',moderate:'sc_level_moderate',strong:'sc_level_strong',lowNoise:'sc_noise_low',mediumNoise:'sc_noise_medium',highNoise:'sc_noise_high',manualUpdate:'sc_airplane_manual',automaticUpdate:'sc_airplane_auto'};
@@ -1414,16 +1482,19 @@ if(window.__TAURI__){
   // ---- app settings, update, feedback, test, about ----
   let AS=null;   // get_settings
   const CORNERS=()=>['panel_corner_auto','panel_corner_tl','panel_corner_tr','panel_corner_bl','panel_corner_br'].map((k,i)=>[i,$t(k)]);
+  const ANC_CONN_OPTS=()=>[['',$t('anc_connect_keep',"Keep earbuds' mode")],['last',$t('anc_connect_last','Restore last mode')],['Off',$t('anc_seg_off')],['Transparency',$t('anc_seg_trans')],['ANC-Light',$t('widget_mode_anc_low')],['ANC-Medium',$t('widget_mode_anc_medium')],['ANC-Deep',$t('widget_mode_anc_high')],['ANC-Smart',$t('widget_mode_anc_smart')],['Adaptive',$t('anc_seg_adapt')]];
   const loadSettings=()=>T.core.invoke('get_settings').then(st=>{AS=st;
-    S.ancPick=st.anc_pick_first;S.count=st.usage_ping;S.hide=st.clear_battery;S.devtools=st.dev_tools_button;S.upd=st.update_auto;S.beta=st.update_beta;S.svc=st.autostart;S.lang=st.language;
+    S.ancPick=st.anc_pick_first;S.count=st.usage_ping;S.hide=st.clear_battery;S.devtools=st.dev_tools_button;S.upd=st.update_auto;S.beta=st.update_beta;S.svc=st.autostart;S.qs=st.qs_card;S.popup=st.connect_popup;S.lang=st.language;
+    const qr=byId('qsRow');if(qr)qr.hidden=!st.qs_supported;
     const iv=byId('updInst');if(iv)iv.textContent=st.version;
     const cb=byId('cornerBtn');if(cb)cb.textContent=CORNERS()[st.panel_corner||0][1];
+    const acb=byId('ancConnBtn');if(acb){const o=ANC_CONN_OPTS().find(x=>x[0]===(st.anc_on_connect||''));acb.textContent=o?o[1]:st.anc_on_connect;}
     const ab=byId('aboutVer');if(ab)ab.textContent=$t('about_version').replace('%1$s',st.version);
     const rp=byId('replyBox');if(rp){rp.hidden=!st.reply;if(st.reply)rp.querySelector('.prose').textContent=st.reply;}
     apply();});
   loadSettings();
   // The last run's crash, once: the saved file, the text, and Send.
-  if(!document.documentElement.classList.contains('traywin'))T.core.invoke('crash_pending').then(c=>{if(!c)return;
+  if(!document.documentElement.matches('.traywin,.qswin,.popwin'))T.core.invoke('crash_pending').then(c=>{if(!c)return;
     dialog(`<h3>${esc($t('crash_title'))}</h3><div class="s" style="text-align:center;margin:0;word-break:break-all">${esc(c.path)}</div><pre class="devlog card pad" style="max-height:240px;overflow:auto;white-space:pre-wrap;margin:0">${esc(c.text)}</pre><div class="acts two"><button class="btn press" data-close>${esc($t('dialog_close'))}</button><button class="btn pri press" id="crSend">${esc($t('problem_send'))}</button></div>`,
       (d,close)=>{const b=d.querySelector('#crSend');b.addEventListener('click',async()=>{b.disabled=true;b.textContent=$t('problem_sending');
         const r=await T.core.invoke('crash_send',{text:c.text});
@@ -1433,9 +1504,10 @@ if(window.__TAURI__){
     dialog(`<h3>${esc(c.title)}</h3><div class="s" style="text-align:center;margin:0;white-space:pre-line">${esc(c.body)}</div><div class="acts two"><button class="btn press" data-close>${esc(c.later)}</button><button class="btn pri press" id="spOk">${esc(c.action)}</button></div><div class="acts"><button class="btn press" id="spNever">${esc(c.never)}</button></div>`,
       (d,close)=>{d.querySelector('#spOk').addEventListener('click',()=>{T.core.invoke('support_off',{card:c.card});T.core.invoke('open_url',{url:c.url});close();});
         d.querySelector('#spNever').addEventListener('click',()=>{T.core.invoke('support_off',{card:c.card});close();});});});
-  const SETKEY={ancPick:'anc_pick_first',count:'usage_ping',hide:'clear_battery',devtools:'dev_tools_button',upd:'update_auto',beta:'update_beta'};
-  QBLIVE.setting=(k,on)=>{if(SETKEY[k])T.core.invoke('set_setting',{key:SETKEY[k],value:on}).then(()=>{if(k==='beta'&&!upd.dl)updCheck();});if(k==='svc')T.core.invoke('set_autostart',{on});};
+  const SETKEY={ancPick:'anc_pick_first',count:'usage_ping',hide:'clear_battery',devtools:'dev_tools_button',upd:'update_auto',beta:'update_beta',popup:'connect_popup'};
+  QBLIVE.setting=(k,on)=>{if(SETKEY[k])T.core.invoke('set_setting',{key:SETKEY[k],value:on}).then(()=>{if(k==='beta'&&!upd.dl&&(S.upd||S.page==='update'))updCheck();});if(k==='svc')T.core.invoke('set_autostart',{on});if(k==='qs')T.core.invoke('set_qs_card',{on});};
   QBLIVE.cornerDialog=()=>pickDialog($t('panel_corner_title'),CORNERS(),AS?AS.panel_corner:0,v=>T.core.invoke('set_panel_corner',{index:+v}).then(loadSettings));
+  QBLIVE.ancConnDialog=()=>pickDialog($t('settings_anc_connect_title','Noise control on connect'),ANC_CONN_OPTS(),AS?AS.anc_on_connect||'':'',v=>T.core.invoke('set_setting',{key:'anc_on_connect',value:v}).then(loadSettings),'scroll');
   QBLIVE.langDialog=()=>pickDialog($t('settings_language_title'),LANGS.map((l,i)=>[i,i===0?$t('language_system'):l]),AS?AS.language:0,v=>T.core.invoke('set_language',{index:+v}),'scroll');
   QBLIVE.issuesDialog=function(){const list=(this.ex&&this.ex.issues)||[];
     dialog(`<h3>${esc($t('settings_issues_title'))}</h3>${list.length?`<div class="group">${list.map(i=>`<div class="row" style="align-items:flex-start;padding-block:12px">${ic('warn')}<div class="txt"><div class="t">${esc(i.title)}</div><div class="s">${esc(i.body)}</div></div></div>`).join('')}</div>`:`<div class="s" style="text-align:center;margin:0">${esc($t('issues_none'))}</div>`}<div class="acts"><button class="btn press" data-close>${esc($t('dialog_close'))}</button></div>`);};
@@ -1459,6 +1531,14 @@ if(window.__TAURI__){
     updPaint();}
   const dlText=()=>$t('update_downloading').replace('%1$d',Math.round(upd.pct)).replace('%%','%');
   T.event.listen('update_progress',e=>{if(!upd.dl)return;const{done,total}=e.payload;upd.pct=total?Math.min(100,done/total*100):upd.pct;upd.status=dlText();updPaint();});
+  T.event.listen('update-available',e=>{const r=e.payload;if(!r||!r.newer||!r.latest)return;
+    upd.latest=r.latest;upd.found=true;upd.notes=r.notes||'';upd.status=$t('update_available').replace('%1$s',r.latest);updPaint();
+    if(document.documentElement.matches('.traywin,.qswin,.popwin')||S.view==='tray'||S.page==='update')return;
+    let seen=null;try{seen=localStorage.getItem('qb-upd-prompted');}catch(_){}
+    if(seen===r.latest)return;
+    try{localStorage.setItem('qb-upd-prompted',r.latest);}catch(_){}
+    dialog(`<h3>${esc($t('update_found_title').replace('%1$s',r.latest))}</h3><div class="s" style="text-align:center;margin:0">${esc($t('update_available').replace('%1$s',r.latest))}</div><div class="acts two"><button class="btn press" data-close>${esc($t('support_later'))}</button><button class="btn pri press" id="updGoDlg">${esc($t('update_title'))}</button></div>`,
+      (d,close)=>d.querySelector('#updGoDlg').addEventListener('click',()=>{close();go('update');QBLIVE.updOpen();}));});
   async function updInstall(){upd.busy=true;upd.dl=true;upd.pct=0;upd.status=dlText();updPaint();
     const r=await T.core.invoke('update_install');upd.busy=false;upd.dl=false;
     if(r.error)upd.status=$t('update_failed').replace('%1$s',r.error);else if(r.page)upd.status=$t('update_available').replace('%1$s',upd.latest);
@@ -1478,14 +1558,19 @@ if(window.__TAURI__){
   // Test my earbuds
   let testSig='';
   function renderTest(){const t=QBLIVE.test,box=byId('testBox');if(!box)return;
-    const foot=byId('testFoot');
-    const sig=JSON.stringify([t.started,t.busy,t.status,t.body&&t.body.rows.map(r=>[r.title,r.mark]),t.body&&t.body.checks,t.body&&t.body.diagnosis]);
+    const foot=byId('testFoot'),run=t.run;
+    const sig=JSON.stringify([t.started,t.busy,t.status,t.body&&t.body.rows.map(r=>[r.title,r.mark]),t.body&&t.body.checks,t.body&&t.body.diagnosis,t.body&&t.body.auto,t.body&&t.body.restore,run&&[run.title,run.physical,run.prompt]]);
     if(sig!==testSig){testSig=sig;
       if(!t.started)box.innerHTML=`<div class="card pad prose">${esc($t('test_intro'))}</div>`;
       else{const b=t.body;
-        box.innerHTML=`<div class="cols st"><div class="col"><div class="lbl">${esc($t('test_section_check'))}</div><div class="group">${b.checks.map(c=>`<div class="row"><div class="txt"><div class="t">${esc(c.title)}</div></div><span class="v">${esc(c.sub)}</span></div>`).join('')}${b.diagnosis.length?`<div class="row"><div class="txt"><div class="t">${esc($t('test_section_diff'))}</div><div class="s">${esc(b.diagnosis.join('; '))}</div></div></div>`:''}</div></div>
+        // The live step of the automatic test: its number and name, its timers, the physical instruction, Skip and Stop.
+        const live=run?`<div class="lbl">${esc($t('test_auto_section'))}</div><div class="card pad fcol" id="testRun"><div class="t">${esc(run.title)}</div><div class="s" id="testRunTime">${esc(run.time)}</div>${run.prompt?`<div class="t">${esc(run.prompt)}</div>`:''}<div class="acts">${run.physical?`<button class="btn press" data-act="tskip">${esc($t('test_skip'))}</button>`:''}${run.title!==$t('test_restoring')?`<button class="btn press" data-act="tstop">${esc($t('test_stop'))}</button>`:''}</div></div>`:'';
+        const auto=b.auto.length?`<div class="lbl">${esc($t('test_auto_section'))}</div><div class="group">${b.auto.map(r=>`<div class="row"><div class="txt"><div class="t">${esc(r.title)}</div><div class="s">${esc(r.sub)}</div></div></div>`).join('')}${b.restore?`<div class="row"><div class="txt"><div class="s">${esc(b.restore)}</div></div></div>`:''}</div>`:'';
+        box.innerHTML=`${live}<div class="cols st"><div class="col"><div class="lbl">${esc($t('test_section_check'))}</div><div class="group">${b.checks.map(c=>`<div class="row"><div class="txt"><div class="t">${esc(c.title)}</div></div><span class="v">${esc(c.sub)}</span></div>`).join('')}${b.diagnosis.length?`<div class="row"><div class="txt"><div class="t">${esc($t('test_section_diff'))}</div><div class="s">${esc(b.diagnosis.join('; '))}</div></div></div>`:''}</div>${auto}</div>
           <div class="col"><div class="lbl">${esc($t('test_section_features'))}</div><div class="group">${b.rows.map((r,i)=>`<div class="row tight" style="flex-wrap:wrap"><div class="txt"><div class="t">${esc(r.title)}</div><div class="s">${esc(r.sub)}</div></div>${[[1,'test_works'],[2,'test_broken'],[3,'test_skip']].map(([m,k])=>`<button class="btn press mk" data-act="tmark" data-i="${i}" data-m="${m}" aria-pressed="${r.mark===m}">${esc($t(k))}</button>`).join('')}${r.mark===2?`<input class="field" data-note="${i}" style="flex-basis:100%" placeholder="${esc($t('test_broken_hint'))}" value="${esc(r.note)}">`:''}</div>`).join('')}</div></div></div>`;
         pixelize(box);}}
+    // The timers change each half second: only their text changes, not the page.
+    if(run){const rt=byId('testRunTime');if(rt)setText(rt,run.time);}
     setText(byId('testNote'),t.status||t.note||'');
     const st=byId('testStart');st.textContent=$t(t.started?'test_restart':'test_start');st.disabled=t.busy;
     byId('testPrev').hidden=!t.started;byId('testSend').hidden=!t.started;byId('testSend').textContent=$t('problem_send');byId('testSend').disabled=t.busy||!!t.note;
@@ -1522,7 +1607,33 @@ if(document.documentElement.classList.contains('native')&&window.__TAURI__){
   const w=window.__TAURI__.window.getCurrentWindow();
   if(/Windows/.test(navigator.userAgent))document.documentElement.classList.add('winos');
   const root=document.documentElement;
-  if(root.classList.contains('traywin')){
+  if(root.classList.contains('qswin')){
+    // The Quick Settings card: the tray view in the card layout. Rust places the window at the flyout.
+    document.getElementById('vTray').click();
+    const tray=document.getElementById('tray');
+    let lastH=0;const fitQs=()=>{const h=Math.ceil(tray.scrollHeight);if(h===lastH)return;lastH=h;window.__TAURI__.core.invoke('fit_qs',{height:h});};
+    fitQs();new ResizeObserver(fitQs).observe(tray);
+    // The flyout opened: the card rises with it.
+    window.__TAURI__.event.listen('qs-shown',()=>{tray.classList.remove('pop');void tray.offsetWidth;tray.classList.add('pop');});
+  }else if(root.classList.contains('popwin')){
+    // The connect popup: Rust shows the window once the page has asked for its size (`fit_popup`). Auto-close after
+    // 6 s; the pointer on the card holds the timer. A click opens the app.
+    document.getElementById('vTray').click();
+    const tray=document.getElementById('tray'),desk=document.getElementById('desk'),inv=window.__TAURI__.core.invoke;
+    let timer=0,left=0,t0=0,closing=false;
+    const arm=ms=>{clearTimeout(timer);left=ms;t0=Date.now();timer=setTimeout(close,ms);};
+    const close=()=>{if(closing)return;closing=true;clearTimeout(timer);tray.classList.remove('in');tray.classList.add('out');setTimeout(()=>inv('close_popup'),reduce()?0:190);};
+    tray.addEventListener('mouseenter',()=>{if(closing)return;clearTimeout(timer);left-=Date.now()-t0;});
+    tray.addEventListener('mouseleave',()=>{if(!closing)arm(Math.max(left,1500));});
+    tray.addEventListener('click',()=>{if(closing)return;closing=true;clearTimeout(timer);inv('popup_open');});
+    const open=async()=>{
+      closing=false;clearTimeout(timer);tray.classList.remove('in','out');
+      await inv('get_snapshot');renderBuds();
+      await new Promise(r=>requestAnimationFrame(r));
+      const top=await inv('fit_popup',{height:Math.ceil(desk.offsetHeight)});
+      tray.style.setProperty('--ppy',(top?-14:14)+'px');void tray.offsetWidth;tray.classList.add('in');arm(6000);};
+    open();window.__TAURI__.event.listen('popup-shown',open);
+  }else if(root.classList.contains('traywin')){
     // The quick panel window: show the tray view only and size the window to it.
     document.getElementById('vTray').click();
     const tray=document.getElementById('tray');

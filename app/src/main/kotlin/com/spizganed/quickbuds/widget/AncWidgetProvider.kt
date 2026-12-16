@@ -403,7 +403,6 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
         private fun bgRes(c: Context) =
             if (WidgetSettings.nothingStyle(c)) R.drawable.widget_bg_n else R.drawable.widget_bg
 
-        /** A panel or button inside the box, its corners parallel to the box's in the Nothing style. */
         /** Widget [id]'s box; Material without [WidgetSettings.background]: none, the content on the wallpaper. */
         private fun boxBg(c: Context, v: RemoteViews, p: Palette, id: Int) {
             if (!WidgetSettings.background(c, id)) return v.setImageViewResource(R.id.w_bg, android.R.color.transparent)
@@ -520,8 +519,7 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
                 v.setImageViewResource(b.stroke, android.R.color.transparent)
                 if (!selected) return v.setImageViewResource(b.bg, android.R.color.transparent)
                 v.setInt(b.bg, "setColorFilter",
-                    if (p.glass) p.accent   // Glass: the lit button is the accent, as in the app
-                    else if (WidgetSettings.systemRoles(c) && android.os.Build.VERSION.SDK_INT >= 31) WidgetSettings.systemSelected(c, p.isLight)
+                    if (WidgetSettings.systemRoles(c) && android.os.Build.VERSION.SDK_INT >= 31) WidgetSettings.systemSelected(c, p.isLight)
                     else Palette.blend(panelColor(c, p), p.accent, 0.35f))
                 return
             }
@@ -689,12 +687,6 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
         }
 
         /**
-         * The ring size. 2x2: drawn large enough and shrunk to the panel by the layout. 4x2:
-         * the largest ring the panel holds at the widget's real size (portrait: min width, max
-         * height), so ring and texts fill the panel as one centred group instead of a small ring
-         * over a gap.
-         */
-        /**
          * 2x2 neckband: the ring's height cap. The widget height (portrait: max height, landscape: min height) less the
          * page padding (14dp), the panel padding (7dp), the level text (25.4dp), the wear label (13.8dp, only where
          * shown) and a 4dp margin.
@@ -723,7 +715,7 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
             }
             // Page padding 12 across, 20 down; panel padding 8; texts: percentage + label lines.
             val texts = if (WidgetSettings.materialStyle(context)) 24f * 1.3f + 2f
-                else if (WidgetSettings.nothingStyle(context)) 20f * 1.3f + 2f else 18f * 1.3f + 12f * 1.3f + 2f
+                else 18f * 1.3f + 12f * 1.3f + 2f
             val byHeight = h - 20f - 8f - texts - 6f
             val byWidth = (w - 12f - 6f * 2) / 3 - 8f
             return minOf(byHeight, byWidth).coerceIn(28f, 120f)
@@ -786,7 +778,7 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
          * Everything set both ways, see [build].
          */
         private fun controls(context: Context, v: RemoteViews, p: Palette, state: WidgetStateStore.State, fit: Fit, id: Int, swap: Kind?) {
-            val current = WidgetSettings.modeOf(state.ancMode)
+            val current = WidgetSettings.modeOf(context, state.shownAnc)
             val levels = WidgetSettings.ancPicker(context)
             val inAnc = levels.any { it.key == current.key }
             fun mode(key: String) = WidgetSettings.MODES.first { it.key == key }
@@ -797,7 +789,7 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
             fun quick(target: String) = receiverPI(context, WidgetActions.ACTION_QUICK, id, target, swap)
             fun q(key: String): Q = when (key) {
                 "anc" -> Q(inAnc, if (inAnc) current.icon else R.drawable.ic_mode_anc_medium,
-                    if (inAnc) "ANC " + context.getString(current.short).take(1).uppercase() else "ANC",
+                    if (inAnc && levels.size > 1) "ANC " + context.getString(current.short).take(1).uppercase() else "ANC",
                     context.getString(if (inAnc) current.name else R.string.anc_section), quick("anc"),
                     if (inAnc) context.getString(current.name) else "ANC")
                 "trans", "adapt" -> Q(current.key == key, mode(key).icon, initials(mode(key).name),
@@ -864,7 +856,7 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
          */
         private fun grid(context: Context, v: RemoteViews, p: Palette, state: WidgetStateStore.State, fit: Fit, id: Int) {
             val modes = WidgetSettings.ancPicker(context)
-            val current = WidgetSettings.modeOf(state.ancMode)
+            val current = WidgetSettings.modeOf(context, state.shownAnc)
             // STRIP and COLUMN: every level in one row or column (widget_grid_row / _col), no empty cells.
             val line = fit.shape == Shape.STRIP || fit.shape == Shape.COLUMN
             val twoCols = !line && (fit.shape == Shape.PAGES_S || fit.shape == Shape.TALL) && modes.size <= 4
@@ -1381,13 +1373,6 @@ open class QuickBudsWidget(private val kind: Kind) : AppWidgetProvider() {
             return out
         }
 
-        /**
-         * The 2x2 / 3x3 battery's case bar, 70% of the case icon's height, the level inside it. Classic: `outline`
-         * track, `accent` fill, corners rounded at a third of its height, the number cut out of it. Nothing
-         * style: dot rows 1.4x the widget's pitch, 70% of the case icon's height, the percentage cut out of the dots ([GLYPHS]),
-         * lit column by column up to the level, the corner dots left out so the corners are round. Drawn exactly as wide as its slot ([barDp]), so the dots
-         * are never scaled.
-         */
         /** Glass: the case level as a capsule like the app's ring track: faint with a hairline rim, the accent fill, the number in the ink. */
         private fun glassBar(context: Context, p: Palette, level: Int, w: Int, h: Int): Bitmap {
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)

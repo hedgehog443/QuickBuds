@@ -1,7 +1,6 @@
 // Shares the phone app's resources instead of copying them:
 // - icons: Android vector drawables -> SVG strings (`icons.rs`)
 // - strings: `values*/strings.xml` for the keys below -> one table per locale (`strings.rs`)
-// - Windows: the launcher icon as the exe's icon resource (Explorer, taskbar, Alt+Tab)
 
 use std::{env, fmt::Write, fs, path::Path};
 
@@ -15,7 +14,7 @@ const ICONS: &[&str] = &[
     "ic_chevron_right", "ic_anc", "ic_plus", "ic_volume", "ic_power", "ic_transparency", "ic_info", "ic_find_buds", "ic_volume_off",
     "ic_tap_single", "ic_tap_double", "ic_tap_triple", "ic_hold", "ic_update", "ic_hires", "ic_spatial", "ic_language", "ic_palette",
     "ic_pencil", "ic_copy", "ic_delete", "ic_warning", "ic_chevron_down", "ic_battery", "ic_eye", "ic_eye_off", "ic_check",
-    "ic_github", "ic_kofi", "ic_chat", "ic_launcher_foreground",
+    "ic_github", "ic_kofi", "ic_chat",
 ];
 
 const STRINGS: &[&str] = &[
@@ -33,12 +32,15 @@ const STRINGS: &[&str] = &[
     "issue_hires_spatial_title", "issue_hires_spatial_body", "issue_hires_no_codec_title", "issue_hires_no_codec_body", "about_discord_desc", "reply_title",
     "app_name", "about_version", "about_tagline", "about_github", "about_kofi", "about_discord", "about_license_title", "about_license_body",
     "settings_about_title", "settings_about_sub", "settings_appearance", "settings_general", "settings_app", "theme_accent_sub",
-    "panel_corner_title", "panel_corner_sub", "panel_corner_auto", "panel_corner_tl", "panel_corner_tr", "panel_corner_bl", "panel_corner_br",
+    "panel_corner_title", "panel_corner_sub", "panel_corner_auto", "panel_corner_tl", "panel_corner_tr", "panel_corner_bl", "panel_corner_br", "qs_card_title", "qs_card_sub", "settings_connect_popup_title", "settings_connect_popup_sub", "qs_anc_level",
     "problem_title", "problem_sub", "problem_intro", "problem_model", "problem_category", "problem_description", "problem_description_hint", "problem_log_title", "problem_preview", "problem_send", "problem_sending", "problem_unsupported", "problem_supported_list", "problem_log_empty", "problem_cat_ui", "problem_cat_lag", "problem_cat_connection", "problem_cat_feature", "problem_cat_battery", "problem_cat_other", "crash_title",
     "report_title", "test_title", "test_sub", "test_ask_body", "test_ask_later", "test_intro", "test_start", "test_restart",
     "test_reconnecting", "test_failed", "test_section_check", "test_check_battery", "test_check_features", "test_check_states",
     "test_answered", "test_no_answer", "test_section_features", "test_works", "test_broken", "test_skip", "test_skipped",
     "test_not_marked", "test_broken_hint", "test_mark_all",
+    "test_auto_section", "test_stop", "test_put_both", "test_take_one", "test_put_case", "test_link_lost", "test_restoring",
+    "test_step_of", "test_times", "test_why_refused", "test_why_wrong", "test_why_no_reply", "test_why_not_restored",
+    "test_restore_failed", "test_restore_none", "test_restored", "row_find_phone_title", "row_virtual_bass_title",
     "update_title", "update_installed", "update_latest", "update_check", "update_checking", "update_up_to_date",
     "support_kofi_title", "support_kofi_body", "support_kofi_action", "support_github_title", "support_github_body", "support_github_action", "support_later", "support_never",
     "update_available", "update_install", "update_failed", "update_auto_title", "update_beta_title", "update_beta_sub", "update_auto_sub", "settings_clear_battery_title",
@@ -60,7 +62,7 @@ const STRINGS: &[&str] = &[
     "row_vocal_title", "row_vocal_sub", "row_wind_noise_title", "row_wind_noise_sub", "row_game_sound_title", "row_game_sound_sub", "row_smart_volume_title",
     "row_smart_volume_sub", "row_adaptive_volume_title", "row_adaptive_volume_sub", "row_adaptive_ear_title",
     "row_game_eq_title", "row_game_eq_sub",
-    "row_adaptive_ear_sub", "row_sleep_title", "row_sleep_sub", "row_lost_title", "row_lost_title_experimental", "row_lost_sub", "row_speech_title", "row_speech_sub",
+    "row_adaptive_ear_sub", "row_sleep_title", "row_sleep_sub", "row_lost_title", "row_lost_title_experimental", "experimental_tag", "row_lost_sub", "row_speech_title", "row_speech_sub",
     "row_hearing_optimize_title", "row_hearing_optimize_sub", "hearing_optimize_confirm", "row_long_press_volume_title",
     "row_long_press_volume_sub", "row_head_motion_title", "row_head_motion_sub", "row_swift_pair_title",
     "row_swift_pair_sub", "row_power_saving_title", "row_power_saving_sub", "power_saving_confirm",
@@ -90,7 +92,7 @@ const STRINGS: &[&str] = &[
     "gesture_action_volume_down", "gesture_action_switch_device", "gesture_action_anc_on", "gesture_action_anc_adaptive",
     "gesture_action_anc_transparency", "gesture_action_anc_off", "gesture_action_anc_adaptive_short",
     "gesture_action_anc_transparency_short", "gesture_action_anc_off_short", "gesture_not_set", "gesture_hold_rule",
-    "widget_mode_anc_high", "widget_mode_anc_low",
+    "widget_mode_anc_high", "widget_mode_anc_medium", "widget_mode_anc_low", "widget_mode_anc_smart",
     // Built-in preset names (`protocol::eq_builtins`)
     "eq_balanced", "eq_clear_vocals", "eq_bass", "eq_classic", "eq_nature_balance", "eq_dynamic_bass",
     "eq_bass_boost", "eq_clear", "eq_gentle", "eq_default", "eq_dyn_simple", "eq_dyn_warm", "eq_dyn_punchy",
@@ -115,10 +117,12 @@ const STRINGS: &[&str] = &[
     "crash_saved_to", "crash_share", "crash_share_title", "perm_title", "perm_body", "perm_action",
     "about_privacy_reply", "about_privacy_reset_sub", "about_privacy_reset_done", "issues_dialog_body", "issues_dialog_action",
     // The desktop tray menu.
-    "tray_open", "tray_quit",
+    "tray_open", "tray_quit", "tray_quick",
     // Desktop-only rows and the Tauri pages.
     "desktop_autostart_title", "desktop_autostart_sub", "desktop_devtools_sub", "desktop_copy_log", "desktop_dual_empty", "about_privacy_reset", "problem_capture_hint", "row_dual_title",
     "row_triple_title", "triple_switch_sub",
+    "privacy_disable_all", "privacy_disable_all_sub", "privacy_all_disabled", "settings_privacy_sub",
+    "settings_anc_connect_title", "settings_anc_connect_sub", "anc_connect_keep", "anc_connect_last",
     // Soundcore pages (ui/app.js)
     "row_earbuds_title", "sc_action_anka", "sc_action_answer", "sc_action_bass_up", "sc_action_change_mode", "sc_action_lights", "sc_action_nap",
     "sc_action_noise", "sc_action_translation", "sc_adaptive_title", "sc_airplane_auto", "sc_airplane_manual", "sc_airplane_title",
@@ -225,43 +229,7 @@ fn numeric_entities(s: &str) -> String {
     out
 }
 
-/// The launcher SVG as a PNG-in-ICO file, compiled by mingw's windres (`WINDRES` overrides) and linked in.
-/// Without windres the exe builds with no icon and a warning: a native Windows build needs only Rust.
-fn exe_icon(svg: &str, out: &str) {
-    let tree = resvg::usvg::Tree::from_str(svg, &Default::default()).unwrap();
-    let sizes = [16u32, 24, 32, 48, 64, 256];
-    let pngs: Vec<Vec<u8>> = sizes.iter().map(|&n| {
-        let mut pm = resvg::tiny_skia::Pixmap::new(n, n).unwrap();
-        let s = n as f32 / tree.size().width();
-        resvg::render(&tree, resvg::tiny_skia::Transform::from_scale(s, s), &mut pm.as_mut());
-        pm.encode_png().unwrap()
-    }).collect();
-    // ICONDIR, one ICONDIRENTRY per size (0 = 256 px), then the PNGs.
-    let mut ico = vec![0, 0, 1, 0, sizes.len() as u8, 0];
-    let mut offset = 6 + 16 * sizes.len();
-    for (&n, png) in sizes.iter().zip(&pngs) {
-        let b = if n >= 256 { 0 } else { n as u8 };
-        ico.extend([b, b, 0, 0, 1, 0, 32, 0]);
-        ico.extend((png.len() as u32).to_le_bytes());
-        ico.extend((offset as u32).to_le_bytes());
-        offset += png.len();
-    }
-    for png in &pngs { ico.extend(png); }
-    let dir = Path::new(out);
-    fs::write(dir.join("quickbuds.ico"), ico).unwrap();
-    fs::write(dir.join("icon.rc"), "1 ICON \"quickbuds.ico\"\n").unwrap();
-    let windres = env::var("WINDRES").unwrap_or_else(|_| "x86_64-w64-mingw32-windres".into());
-    let ok = std::process::Command::new(&windres).current_dir(dir)
-        .args(["icon.rc", "-O", "coff", "-o", "icon.o"]).status().is_ok_and(|s| s.success());
-    println!("cargo:rerun-if-env-changed=WINDRES");
-    if !ok {
-        println!("cargo:warning={windres} failed: the exe has no icon. Install mingw-w64 or set WINDRES.");
-        return;
-    }
-    println!("cargo:rustc-link-arg-bins={}", dir.join("icon.o").display());
-}
-
-/// Icons, strings and the Windows exe icon from the phone app's resources.
+/// Icons and strings from the phone app's resources. (`tauri_build::build()` embeds `icons/icon.ico` on Windows.)
 fn generate() {
     let out = env::var("OUT_DIR").unwrap();
 
@@ -272,15 +240,6 @@ fn generate() {
         let svg = vector_to_svg(&fs::read_to_string(&path).unwrap());
         writeln!(icons, "pub const {}: &str = {svg:?};", name.trim_start_matches("ic_").to_uppercase()).unwrap();
     }
-    // The launcher icon: the adaptive foreground on its black background, cut to the 72-unit safe
-    // zone with the rounded-square mask.
-    let fg_path = format!("{RES}/drawable/ic_launcher_foreground.xml");
-    println!("cargo:rerun-if-changed={fg_path}");
-    let fg = vector_to_svg(&fs::read_to_string(&fg_path).unwrap());
-    let body = &fg[fg.find('>').unwrap() + 1..];
-    let launcher = format!(r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="72" height="72"><rect x="18" y="18" width="72" height="72" rx="16" fill="#000000"/>{body}"##);
-    writeln!(icons, "pub const LAUNCHER: &str = {launcher:?};").unwrap();
-    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") && env::var("CARGO_PKG_NAME").as_deref() != Ok("quickbuds-tauri") { exe_icon(&launcher, &out); }
     fs::write(Path::new(&out).join("icons.rs"), icons).unwrap();
 
     // (locale tag, values) per `values-*` folder; "" is the English default.

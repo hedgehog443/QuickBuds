@@ -100,6 +100,7 @@ fn soundcore_json(s: &Snapshot, state: Value) -> Value {
         "wear": s.wear,
         // "Off", "Transparency" or "ANC": noise cancelling has no OPPO level.
         "anc": if on { s.anc.as_deref() } else { None },
+        "ancPending": if on { s.anc_pending.as_deref() } else { None },
         "levels": [],
         "lowLatency": s.low_latency,
         "sw": { "hq": state["ldac"] == true, "dual": state["dual"] == true },
@@ -192,6 +193,8 @@ fn snapshot_json(s: &Snapshot) -> Value {
         "battery": s.battery.map(|b| b.map(|(level, charging)| json!({ "level": level, "charging": charging }))),
         "wear": s.wear,
         "anc": s.anc,
+        // The mode the user picked and the buds have not settled: the UI shows it in place of `anc`.
+        "ancPending": s.anc_pending,
         "levels": levels,
         "lowLatency": s.low_latency,
         // The engine is applying a tap (the switch holds the tapped value), and its last failure in words.
@@ -266,7 +269,7 @@ pub fn get_strings() -> Value { crate::pages::strings() }
 #[tauri::command]
 pub fn get_snapshot(link: State<Link>) -> Value { link.last.lock().unwrap().1.clone() }
 
-/// One command from the UI, as `{ "t": "...", ... }`. Each one is the same write the other desktop apps send.
+/// One command from the UI, as `{ "t": "...", ... }`.
 #[tauri::command]
 pub fn send(link: State<Link>, cmd: Value) {
     let (snap, last) = link.last.lock().unwrap().clone();

@@ -111,6 +111,7 @@
     <string name="row_sleep_sub">Hinihinto ang musika kapag nakatulog ka</string>
     <string name="row_lost_title">Paalala sa pagkawala</string>
     <string name="row_lost_title_experimental">Paalala sa pagkawala (eksperimental)</string>
+    <string name="experimental_tag">(eksperimental)</string>
     <string name="row_lost_sub">Nagpapaalala kapag maaaring mawala ang isang earbud</string>
     <string name="row_find_phone_title">Hanapin ang phone</string>
     <string name="row_find_phone_sub">Pinapatunog ng isang galaw sa earbud ang phone na ito</string>
@@ -300,6 +301,9 @@
     <string name="panel_corner_tr">Itaas kanan</string>
     <string name="panel_corner_bl">Ibaba kaliwa</string>
     <string name="panel_corner_br">Ibaba kanan</string>
+    <string name="qs_card_title">Ipakita sa itaas ng Mabilisang Setting</string>
+    <string name="qs_card_sub">Windows 11: isang QuickBuds card sa itaas ng Mabilisang Setting (Win+A)</string>
+    <string name="qs_anc_level">Antas ng noise cancelling</string>
     <string name="settings_behavior">Gawi</string>
     <string name="settings_notif_widgets">Mga notification at widget</string>
     <string name="settings_help">Tulong at feedback</string>
@@ -518,7 +522,6 @@
     <string name="problem_failed">Hindi naipadala ang feedback. Tingnan ang koneksyon sa internet at subukan ulit.</string>
     <string name="problem_unsupported">Sinusuportahan lang ng QuickBuds ang earbuds ng OnePlus, OPPO, realme at Soundcore. Piliin ang iyong modelo mula sa listahan.</string>
     <string name="problem_supported_list">Tingnan ang lahat ng suportadong earbuds</string>
-    <string name="problem_log_empty">Walang laman ang log: hindi pa nakakonekta ang iyong earbuds. Ikonekta muna ang earbuds, saka ipadala ang feedback.</string>
     <string name="problem_capture_hint">May feature na hindi gumagana o wala? Hindi sapat ang log ng app. Magbukas ng GitHub issue na may Bluetooth snoop log ng HeyMelody o realme Link at screen recording.</string>
     <string name="problem_capture_link">Paano gumawa ng snoop log</string>
     <string name="capture_ask_title">Tumulong ayusin ang feature na ito</string>
@@ -528,7 +531,7 @@
     <string name="test_sub">Subukan ang bawat feature at ipadala ang resulta</string>
     <string name="test_ask_body">Hindi pa kumpirmado ang QuickBuds sa earbuds na ito. Ipinapakita ng maikling test kung ano ang gumagana. Walang ipapadala hangga\'t hindi mo pinipindot ang Ipadala.</string>
     <string name="test_ask_later">Hindi ngayon</string>
-    <string name="test_intro">Ang Start ay muling ikinokonekta ang earbuds at binubura ang log. Pagkatapos, buksan ang bawat feature gamit ang Subukan ngayon, subukan ito, bumalik dito at markahan ito. Sinusuri lang ng test na ito ang kaya na ng QuickBuds. Para magdagdag o mag-ayos ng feature, magpadala ng Bluetooth snoop log ng HeyMelody o realme Link.</string>
+    <string name="test_intro">Muling ikinokonekta ng Start ang earbuds at sinusubok nito mismo ang bawat feature na kaya, saka ibinabalik ang iyong settings. Hihilingin lang nitong isuot o alisin mo ang earbuds. Pagkatapos, markahan ang mga feature na hindi nito masubok, at ipadala. Para magdagdag o mag-ayos ng feature, magpadala ng Bluetooth snoop log ng HeyMelody o realme Link.</string>
     <string name="test_start">Simulan</string>
     <string name="test_restart">Simulan ulit</string>
     <string name="test_reconnecting">Muling kumokonekta…</string>
@@ -564,6 +567,22 @@
     <string name="test_not_marked">Hindi namarkahan</string>
     <string name="test_broken_hint">Ano ang nangyari? Sapat na ang isang linya.</string>
     <string name="test_mark_all">Markahan ang bawat feature para maipadala ang resulta.</string>
+    <string name="test_auto_section">Awtomatikong test</string>
+    <string name="test_stop">Ihinto</string>
+    <string name="test_put_both">Isuot ang dalawang earbud sa iyong tainga.</string>
+    <string name="test_take_one">Alisin ang isang earbud sa iyong tainga.</string>
+    <string name="test_put_case">Ilagay ang isang earbud sa case.</string>
+    <string name="test_link_lost">Naputol ang koneksyon. Babalik ang iyong settings kapag kumonekta muli ang earbuds.</string>
+    <string name="test_restoring">Ibinabalik ang iyong settings…</string>
+    <string name="test_step_of">%1$d/%2$d · %3$s</string>
+    <string name="test_times">Ang hakbang na ito %1$s · Kabuuan %2$s</string>
+    <string name="test_why_refused">Tinanggihan ito ng earbuds</string>
+    <string name="test_why_wrong">Ibang value ang iniulat ng earbuds</string>
+    <string name="test_why_no_reply">Walang sagot mula sa earbuds</string>
+    <string name="test_why_not_restored">Nagbago, pero hindi bumalik</string>
+    <string name="test_restore_failed">Hindi naibalik: %1$s</string>
+    <string name="test_restore_none">Pareho pa rin ang lahat ng settings.</string>
+    <string name="test_restored">Naibalik: %1$s</string>
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy_body">Isang beses sa isang araw, ipinapadala ng QuickBuds ang platform nito, numero ng bersyon (halimbawa \"Android 5.2.1\") at isang random na install ID para mabilang ang mga aktibong user. Hindi nakakabit ang ID sa anumang device, account o address, at hindi nagpapadala ang app ng data ng earbuds. Dala ng mga ulat ang parehong ID at ipinapadala lang kapag ikaw ang nagpadala.</string>
     <string name="about_privacy_reset">I-reset ang install ID</string>
@@ -633,6 +652,7 @@
     <string name="connect_gave_up">Hindi makakonekta matapos ang %1$d subok. I-tap ang Connect para subukan ulit.</string>
     <string name="connect_held_by_other">May ibang device o app na gumagamit ng earbuds. I-disconnect ito doon o isara ang app, saka i-tap ang Connect.</string>
     <string name="tray_open">Buksan ang QuickBuds</string>
+    <string name="tray_quick">Mabilis na access</string>
     <string name="tray_quit">Lumabas</string>
     <string name="eq_bass_boost_plus">Bass Boost+</string>
     <string name="eq_bright">Maliwanag</string>
@@ -894,4 +914,14 @@
     <string name="lowbat_reset">Gamitin ang default na tono</string>
     <string name="lowbat_msg_buds">Mahina ang baterya ng earbuds: %1$d %%</string>
     <string name="fall_msg">Maaaring nahulog ang isang earbud. Tingnan ang iyong earbuds ngayon.</string>
+    <string name="settings_privacy_sub">Mga online feature at install ID</string>
+    <string name="privacy_disable_all">I-off lahat ng online feature</string>
+    <string name="privacy_disable_all_sub">Bilang ng install, pag-check ng update, at beta</string>
+    <string name="privacy_all_disabled">Naka-off ang mga online feature</string>
+    <string name="settings_anc_connect_title">Mode sa pagkonekta</string>
+    <string name="settings_anc_connect_sub">Ilapat ang noise mode kapag kumonekta ang earbuds</string>
+    <string name="anc_connect_keep">Panatilihin ang mode ng mga earbud</string>
+    <string name="anc_connect_last">Ibalik ang huling mode</string>
+    <string name="settings_connect_popup_title">Popup sa pagkonekta</string>
+    <string name="settings_connect_popup_sub">Ipakita ang battery card sa pagkonekta</string>
 </resources>

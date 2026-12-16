@@ -167,8 +167,6 @@ class BottomSheetDialog(private val activity: Activity) {
 
         // Created unconditionally and hidden when empty, so a later updateMessage()
         // has a view to write into without rebuilding the sheet.
-        // Created unconditionally and hidden when empty, so a later updateMessage()
-        // has a view to write into without rebuilding the sheet.
         val msgView = TextView(activity).apply {
             setTextColor(ThemeRes.color(activity, R.attr.appColorTextSecondary))
             textSize = if (glass) 14f else 13f
@@ -198,6 +196,8 @@ class BottomSheetDialog(private val activity: Activity) {
         inputInitial?.let { initial ->
             val field = EditText(activity).apply {
                 setText(initial)
+                // Android 11 crashes in SmartSelectSprite when it draws a smart selection (D1 #267).
+                setTextClassifier(android.view.textclassifier.TextClassifier.NO_OP)
                 setSelection(initial.length)
                 filters = arrayOf(InputFilter.LengthFilter(inputMaxLength))
                 isSingleLine = true
